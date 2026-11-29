@@ -11,7 +11,8 @@ import os, re, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.path.join(ROOT, "_build")
-VER = "20261129a"
+import hashlib
+VER = hashlib.md5(b"".join(open(os.path.join(ROOT, f), "rb").read() for f in ("css/site.css", "js/site.js"))).hexdigest()[:8]  # cache-buster
 APPLY = "https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff"
 
 PAGES = [  # file, nav key
@@ -89,7 +90,7 @@ def nav(active):
 <header class="nav">
   <div class="wrap nav__inner">
     <a href="/" class="nav__logo" aria-label="Eazy F&amp;I Solutions home">
-      <img src="js/images/logo/eazy-logo-white-540.webp" alt="Eazy F&amp;I Solutions" width="180" height="180" />
+      <img src="js/images/logo/eazy-logo-white-crop-360.webp" alt="Eazy F&amp;I Solutions" width="360" height="219" />
     </a>
     <nav class="nav__links" aria-label="Main">
       {links}<a href="/contact" class="nav__cta"{cta_cur}>Get in Touch</a>
@@ -108,7 +109,7 @@ FOOTER = f'''<footer class="footer">
   <div class="wrap">
     <div class="footer__grid">
       <div>
-        <img src="js/images/logo/eazy-logo-white-540.webp" alt="Eazy F&amp;I Solutions" class="footer__logo" width="180" height="180" loading="lazy" decoding="async" />
+        <img src="js/images/logo/eazy-logo-white-crop-360.webp" alt="Eazy F&amp;I Solutions" class="footer__logo" width="360" height="219" loading="lazy" decoding="async" />
         <p class="footer__desc">Vehicle finance specialists serving South Africa with integrity and expertise.</p>
       </div>
       <div>

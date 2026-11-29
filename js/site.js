@@ -86,7 +86,7 @@
         if (en.target.hasAttribute('data-count-group') || en.target.classList.contains('stat')) runCounters(en.target);
         io.unobserve(en.target);
       });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add('is-in'); });
