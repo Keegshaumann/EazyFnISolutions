@@ -2,14 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Google Analytics 4 (Position Xero clients) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P3R6J764GX"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090c11" />
+  <!-- Google Analytics 4 (Position Xero clients): only on the live domain, so previews never count as visits -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-P3R6J764GX');
+    if (location.hostname === 'eazyfi.co.za') {
+      var gs = document.createElement('script'); gs.async = true; gs.src = 'https://www.googletagmanager.com/gtag/js?id=G-P3R6J764GX'; document.head.appendChild(gs);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){dataLayer.push(arguments);};
+      gtag('js', new Date());
+      gtag('config', 'G-P3R6J764GX');
+    }
   </script>
   <title>Contact Eazy F&I Solutions | Vehicle Finance, Centurion</title>
   <meta name="description" content="Contact Eazy F&I Solutions in Centurion: apply for vehicle or car finance, ask about refinancing, or enquire about a dealer partnership. Call or WhatsApp." />
@@ -25,411 +28,165 @@
   <meta name="twitter:title" content="Contact Eazy F&I Solutions | Vehicle Finance, Centurion" />
   <meta name="twitter:description" content="Contact Eazy F&I Solutions in Centurion: apply for vehicle or car finance, ask about refinancing, or enquire about a dealer partnership. Call or WhatsApp." />
   <meta name="twitter:image" content="https://eazyfi.co.za/og-image.png" />
-  <link rel="stylesheet" href="css/styles.css?v=20261105a" />
+  <link rel="preload" href="css/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/site.css?v=20261129a" />
   <link rel="icon" href="favicon.ico?v=2" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2" />
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png?v=2" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
-  <style>
-    /* ── CONTACT-SPECIFIC ── */
-    .contact-layout {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 5rem;
-      margin-top: 3.5rem;
-      align-items: start;
-    }
-
-    .contact-info {
-      position: sticky;
-      top: calc(var(--nav-h) + 2rem);
-    }
-
-    .contact-channel {
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-      padding: 1.5rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      margin-bottom: 1rem;
-      transition: border-color 0.3s;
-    }
-
-    .contact-channel:hover { border-color: rgba(40,110,230,0.12); }
-
-    /* The whole phone, email and WhatsApp card is the link, not just the
-       20px line of text (28 October 2026 phone review). The link's own
-       box stays where it is; an invisible layer stretches its tap area
-       over the card. The address card has no link and is unchanged. */
-    .contact-channel { position: relative; }
-
-    .contact-channel__value a::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 4px;
-    }
-
-    .contact-channel:focus-within { border-color: var(--gold); }
-
-    .contact-channel__icon {
-      width: 40px; height: 40px;
-      background: var(--gold-dim);
-      border-radius: 3px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-      flex-shrink: 0;
-    }
-
-    .contact-channel__icon svg { width: 18px; height: 18px; }
-
-    .contact-channel__label {
-      font-size: 0.65rem;
-      font-weight: 500;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.2rem;
-    }
-
-    .contact-channel__value {
-      font-size: 0.95rem;
-      color: var(--white);
-    }
-
-    .contact-channel__note {
-      font-size: 0.78rem;
-      color: var(--white-dim);
-      margin-top: 0.2rem;
-    }
-
-    .hours-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      overflow: hidden;
-      margin-top: 1rem;
-    }
-
-    .hours-box__header {
-      padding: 0.8rem 1.2rem;
-      background: var(--gold-dim);
-      border-bottom: 1px solid var(--border);
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .hours-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.7rem 1.2rem;
-      font-size: 0.83rem;
-      border-bottom: 1px solid rgba(40,110,230,0.12);
-    }
-
-    .hours-row:last-child { border-bottom: none; }
-    .hours-row span:first-child { color: var(--white-dim); }
-    .hours-row span:last-child { color: var(--white); }
-
-    .faq-section { background: var(--deep); }
-
-    .faq-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-
-    .faq-item {
-      padding: 1.8rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-    }
-
-    .faq-item h4 {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 0.6rem;
-      color: var(--white);
-    }
-
-    .faq-item p {
-      font-size: 0.85rem;
-      color: var(--white-dim);
-      line-height: 1.7;
-    }
-
-    @media (max-width: 900px) {
-      .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
-      .contact-info { position: static; }
-      .faq-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__eazy)document.documentElement.classList.remove('js');},3500);</script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <nav class="nav">
-    <div class="nav__inner">
-      <a href="/" class="nav__logo">
-        <img src="js/images/logo/eazy-logo-white-540.webp" alt="Eazy F&I Solutions" class="nav__logo-img" width="180" height="180" />
-      </a>
-      <div class="nav__links">
-        <a href="/">Home</a>
-        <a href="/services">Services</a>
-        <a href="/dealer-partners">Dealer Partners</a>
-        <a href="/about">About Us</a>
-        <a href="/contact" class="nav__cta active">Get in Touch</a>
-      </div>
-      <a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener" class="nav__apply">Apply Now</a>
-      <button class="nav__hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-
-  <div class="nav__mobile">
-    <a href="/">Home</a>
-    <a href="/services">Services</a>
-    <a href="/dealer-partners">Dealer Partners</a>
-    <a href="/about">About Us</a>
-    <a href="/contact" class="nav__cta btn btn--gold">Get in Touch</a>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a href="/" class="nav__logo" aria-label="Eazy F&amp;I Solutions home">
+      <img src="js/images/logo/eazy-logo-white-540.webp" alt="Eazy F&amp;I Solutions" width="180" height="180" />
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="/">Home</a><a href="/services">Services</a><a href="/dealer-partners">Dealer Partners</a><a href="/about">About Us</a><a href="/contact" class="nav__cta" aria-current="page">Get in Touch</a>
+    </nav>
+    <a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener" class="nav__apply">Apply Now</a>
+    <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="nav__burger-lines"><span></span><span></span><span></span></span></button>
   </div>
+</header>
+<nav class="menu" id="menu" aria-label="Mobile">
+  <a href="/">Home</a><a href="/services">Services</a><a href="/dealer-partners">Dealer Partners</a><a href="/about">About Us</a><a href="/contact" aria-current="page">Get in Touch</a>
+  <a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener" class="btn btn--primary">Apply Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</nav>
+<main id="main-content" tabindex="-1">
+<section class="page-hero">
+  <div class="streaks" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="page-hero__mark" aria-hidden="true" data-parallax="0.12">@</div>
+  <div class="wrap">
+    <div class="eyebrow hero__eyebrow">Get In Touch</div>
+    <h1><span class="split-line"><span>Let's <em>talk finance</em></span></span></h1>
+    <p class="lead" data-reveal style="--d:2">Ready to apply, got a question, or thinking about a dealer partnership? We reply quickly, and we won't give you the runaround.</p>
+  </div>
+</section>
 
-  <!-- ── PAGE HERO ── -->
-  <section class="page-hero" id="main-content" tabindex="-1">
-    <div class="page-hero__inner">
-      <div class="eyebrow reveal">Get In Touch</div>
-      <h1 class="display-heading reveal reveal--delay-1">Let's <em>talk finance</em></h1>
-      <div class="divider reveal reveal--delay-2"></div>
-      <p class="lead reveal reveal--delay-3">Ready to apply, got a question, or thinking about a dealer partnership? We reply quickly, and we won't give you the runaround.</p>
+<section class="section light">
+  <div class="wrap split">
+    <div data-reveal>
+      <div class="channels">
+        <a class="channel" href="tel:+27605267407"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span class="channel__label">Phone</span><span class="channel__value">+27 60 526 7407</span><span class="channel__note">Mon–Fri, 8am–5pm</span></a>
+        <a class="channel" href="mailto:admin@eazyfi.co.za"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span><span class="channel__label">Email</span><span class="channel__value">admin@eazyfi.co.za</span><span class="channel__note">We reply within 4 business hours</span></a>
+        <a class="channel" href="https://wa.me/27605267407"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span class="channel__label">WhatsApp</span><span class="channel__value">+27 60 526 7407</span><span class="channel__note">Fast and informal: great for quick questions</span></a>
+        <div class="channel"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="channel__label">Address</span><span class="channel__value">191 Gouws Avenue</span><span class="channel__note">Raslouw AH, Centurion</span></div>
+      </div>
+      <div class="hours">
+        <div class="hours__head">Business Hours</div>
+        <div class="hours__row" data-days="1,2,3,4,5"><span>Monday – Friday</span><span>08:00 – 17:00</span></div>
+        <div class="hours__row" data-days="6"><span>Saturday</span><span>09:00 – 13:00</span></div>
+        <div class="hours__row" data-days="0"><span>Sunday &amp; Public Holidays</span><span>Closed</span></div>
+      </div>
+      <div class="notice"><strong>POPIA Notice</strong>Personal information submitted via this form will be processed solely for the purpose of responding to your enquiry. Your data will not be shared without your consent. View our <a href="/privacy-policy">full privacy notice</a>.</div>
     </div>
-  </section>
-
-  <!-- ── CONTACT LAYOUT ── -->
-  <section class="section" style="padding-top:0;">
-    <div class="section__inner">
-      <div class="contact-layout">
-
-        <!-- INFO PANEL -->
-        <div class="contact-info reveal">
-          <div class="contact-channel">
-            <div class="contact-channel__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.56 3.37 2 2 0 0 1 3.54 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.52A16 16 0 0 0 15.48 16l.88-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23 17.29z"/></svg>
-            </div>
-            <div>
-              <div class="contact-channel__label">Phone</div>
-              <div class="contact-channel__value"><a href="tel:+27605267407">+27 60 526 7407</a></div>
-              <div class="contact-channel__note">Mon–Fri, 8am–5pm</div>
-            </div>
+    <div data-reveal style="--d:2">
+      <div class="form-card">
+        <h3>General Enquiry</h3>
+        <p>Not sure where to start? Ask us anything and we'll point you in the right direction. Or email us directly at <a href="mailto:admin@eazyfi.co.za">admin@eazyfi.co.za</a></p>
+        <form action="https://formspree.io/f/mzdqzwkk" method="POST" data-validate novalidate>
+          <input type="hidden" name="_subject" value="New General Enquiry — Eazy F&amp;I Solutions" />
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none !important" />
+          <div class="form-row">
+            <div class="field"><label for="g-name">Your Name *</label><input type="text" id="g-name" name="name" placeholder="Your full name" autocomplete="name" required /></div>
+            <div class="field"><label for="g-email">Email Address *</label><input type="email" id="g-email" name="email" placeholder="your@email.co.za" autocomplete="email" required /></div>
           </div>
-
-          <div class="contact-channel">
-            <div class="contact-channel__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            </div>
-            <div>
-              <div class="contact-channel__label">Email</div>
-              <div class="contact-channel__value"><a href="mailto:admin@eazyfi.co.za">admin@eazyfi.co.za</a></div>
-              <div class="contact-channel__note">We reply within 4 business hours</div>
-            </div>
-          </div>
-
-          <div class="contact-channel">
-            <div class="contact-channel__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            </div>
-            <div>
-              <div class="contact-channel__label">WhatsApp</div>
-              <div class="contact-channel__value"><a href="https://wa.me/27605267407">+27 60 526 7407</a></div>
-              <div class="contact-channel__note">Fast and informal: great for quick questions</div>
-            </div>
-          </div>
-
-          <div class="contact-channel">
-            <div class="contact-channel__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <div>
-              <div class="contact-channel__label">Address</div>
-              <div class="contact-channel__value">191 Gouws Avenue</div>
-              <div class="contact-channel__note">Raslouw AH, Centurion</div>
-            </div>
-          </div>
-
-          <div class="hours-box">
-            <div class="hours-box__header">Business Hours</div>
-            <div class="hours-row"><span>Monday – Friday</span><span>08:00 – 17:00</span></div>
-            <div class="hours-row"><span>Saturday</span><span>09:00 – 13:00</span></div>
-            <div class="hours-row"><span>Sunday &amp; Public Holidays</span><span>Closed</span></div>
-          </div>
-
-          <div style="margin-top:1.5rem; padding:1.2rem 1.5rem; background:var(--gold-dim); border:1px solid rgba(40,110,230,0.12); border-radius:4px; font-size:0.8rem; color:var(--white-dim); line-height:1.6;">
-            <strong style="color:var(--gold); font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; display:block; margin-bottom:0.4rem;">POPIA Notice</strong>
-            Personal information submitted via this form will be processed solely for the purpose of responding to your enquiry. Your data will not be shared without your consent. View our <a href="/privacy-policy" style="color:var(--gold); text-decoration:underline;">full privacy notice</a>.
-          </div>
-        </div>
-
-        <!-- FORMS -->
-        <div class="reveal reveal--delay-2">
-          <div style="background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:2.5rem;">
-            <h3 style="font-family:var(--font-display); font-size:1.25rem; font-weight:600; margin-bottom:0.3rem;">General Enquiry</h3>
-            <p style="font-size:0.85rem; color:var(--white-dim); margin-bottom:2rem;">Not sure where to start? Ask us anything and we'll point you in the right direction. Or email us directly at <a href="mailto:admin@eazyfi.co.za" style="color:var(--gold);">admin@eazyfi.co.za</a></p>
-            <form action="https://formspree.io/f/mzdqzwkk" method="POST" data-validate>
-              <input type="hidden" name="_subject" value="New General Enquiry — Eazy F&I Solutions" />
-              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none !important" />
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="g-name">Your Name *</label>
-                  <input type="text" id="g-name" name="name" placeholder="Your full name" required />
-                </div>
-                <div class="form-group">
-                  <label for="g-email">Email Address *</label>
-                  <input type="email" id="g-email" name="email" placeholder="your@email.co.za" required />
-                </div>
-              </div>
-              <div class="form-group">
-                <label for="g-phone">Phone Number</label>
-                <input type="tel" id="g-phone" name="phone" placeholder="+27 00 000 0000" />
-              </div>
-              <div class="form-group">
-                <label for="g-message">Your Message *</label>
-                <textarea id="g-message" name="message" placeholder="How can we help?" required></textarea>
-              </div>
-              <div class="form-check">
-                <input type="checkbox" id="g-popia" name="popia_consent" value="Yes" required />
-                <label for="g-popia">I consent to Eazy F&amp;I Solutions processing my personal information to respond to this enquiry, in accordance with the <a href="/privacy-policy">POPIA Privacy Notice</a>. *</label>
-              </div>
-              <button type="submit" class="btn btn--gold" style="width:100%; justify-content:center; margin-top:0.5rem;">
-                Send Message
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </button>
-            </form>
-          </div>
-
-          <div style="margin-top:1.5rem; padding:2rem; background:var(--gold-dim); border:1px solid rgba(62,141,204,0.3); border-radius:4px; text-align:center;">
-            <div style="font-family:var(--font-display); font-size:1.1rem; font-weight:600; margin-bottom:0.5rem;">Ready to Apply for Finance?</div>
-            <p style="font-size:0.85rem; color:var(--white-dim); margin-bottom:1.2rem;">Start your vehicle finance application directly through our secure online portal.</p>
-            <a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener" class="btn btn--gold">
-              Apply Now
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-          </div>
-        </div>
-
+          <div class="field"><label for="g-phone">Phone Number</label><input type="tel" id="g-phone" name="phone" placeholder="+27 00 000 0000" autocomplete="tel" /></div>
+          <div class="field"><label for="g-message">Your Message *</label><textarea id="g-message" name="message" placeholder="How can we help?" required></textarea></div>
+          <div class="consent"><input type="checkbox" id="g-popia" name="popia_consent" value="Yes" required /><label for="g-popia">I consent to Eazy F&amp;I Solutions processing my personal information to respond to this enquiry, in accordance with the <a href="/privacy-policy">POPIA Privacy Notice</a>. *</label></div>
+          <button type="submit" class="btn btn--primary btn--block">Send Message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+          <div class="form-note" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="apply-card">
+        <div class="streaks" aria-hidden="true"><i></i><i></i></div>
+        <h3>Ready to Apply for Finance?</h3>
+        <p>Start your vehicle finance application directly through our secure online portal.</p>
+        <a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener" class="btn btn--primary">Apply Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ── FAQ ── -->
-  <section class="section faq-section">
-    <div class="section__inner">
-      <div class="reveal" style="text-align:center;">
-        <div class="eyebrow" style="justify-content:center;">Common Questions</div>
-        <h2 class="section-heading">Quick <em>answers</em></h2>
+<section class="section dark">
+  <div class="wrap">
+    <div class="section-head center" data-reveal>
+      <div class="eyebrow">Common Questions</div>
+      <h2 class="h-section">Quick <em>answers</em></h2>
+    </div>
+    <div class="faq">
+      <details data-reveal open><summary><h3>How long does it take to get an approval?</h3><span class="faq__plus" aria-hidden="true"></span></summary><div class="faq__a"><p>Most applications receive an initial decision within 4–24 hours. Complex cases or those requiring additional documentation may take up to 48 hours. We'll always keep you updated.</p></div></details>
+      <details data-reveal style="--d:1"><summary><h3>Does applying affect my credit score?</h3><span class="faq__plus" aria-hidden="true"></span></summary><div class="faq__a"><p>Our initial assessment involves a soft enquiry which does not affect your score. A full credit check is only conducted once you have consented and are proceeding with a specific application.</p></div></details>
+      <details data-reveal style="--d:2"><summary><h3>Do you charge a fee for your services?</h3><span class="faq__plus" aria-hidden="true"></span></summary><div class="faq__a"><p>No. Our services to individuals are free. We earn a commission from the lending institution once a deal is concluded. This does not affect your interest rate or deal terms.</p></div></details>
+      <details data-reveal style="--d:3"><summary><h3>I have a poor credit record. Can you still help?</h3><span class="faq__plus" aria-hidden="true"></span></summary><div class="faq__a"><p>Possibly. We have access to specialist lenders who consider the full picture, not just a credit score. Be upfront with us and we'll give you an honest assessment.</p></div></details>
+      <details data-reveal style="--d:4"><summary><h3>I'm self-employed. Can I get vehicle finance?</h3><span class="faq__plus" aria-hidden="true"></span></summary><div class="faq__a"><p>Yes. Self-employed applicants need to provide 6 months' bank statements and supporting financial records. We know which lenders are most favourable to this profile.</p></div></details>
+      <details data-reveal style="--d:5"><summary><h3>How is my personal information protected?</h3><span class="faq__plus" aria-hidden="true"></span></summary><div class="faq__a"><p>All data is processed in compliance with POPIA (Act 4 of 2013). We only collect what we need, retain it for the minimum required period, and never sell or share your data without consent.</p></div></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <img src="js/images/logo/eazy-logo-white-540.webp" alt="Eazy F&amp;I Solutions" class="footer__logo" width="180" height="180" loading="lazy" decoding="async" />
+        <p class="footer__desc">Vehicle finance specialists serving South Africa with integrity and expertise.</p>
       </div>
-      <div class="faq-grid">
-        <div class="faq-item reveal reveal--delay-1">
-          <h4>How long does it take to get an approval?</h4>
-          <p>Most applications receive an initial decision within 4–24 hours. Complex cases or those requiring additional documentation may take up to 48 hours. We'll always keep you updated.</p>
-        </div>
-        <div class="faq-item reveal reveal--delay-2">
-          <h4>Does applying affect my credit score?</h4>
-          <p>Our initial assessment involves a soft enquiry which does not affect your score. A full credit check is only conducted once you have consented and are proceeding with a specific application.</p>
-        </div>
-        <div class="faq-item reveal reveal--delay-1">
-          <h4>Do you charge a fee for your services?</h4>
-          <p>No. Our services to individuals are free. We earn a commission from the lending institution once a deal is concluded. This does not affect your interest rate or deal terms.</p>
-        </div>
-        <div class="faq-item reveal reveal--delay-2">
-          <h4>I have a poor credit record. Can you still help?</h4>
-          <p>Possibly. We have access to specialist lenders who consider the full picture, not just a credit score. Be upfront with us and we'll give you an honest assessment.</p>
-        </div>
-        <div class="faq-item reveal reveal--delay-1">
-          <h4>I'm self-employed. Can I get vehicle finance?</h4>
-          <p>Yes. Self-employed applicants need to provide 6 months' bank statements and supporting financial records. We know which lenders are most favourable to this profile.</p>
-        </div>
-        <div class="faq-item reveal reveal--delay-2">
-          <h4>How is my personal information protected?</h4>
-          <p>All data is processed in compliance with POPIA (Act 4 of 2013). We only collect what we need, retain it for the minimum required period, and never sell or share your data without consent.</p>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/dealer-partners">Dealer Partners</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="/services">Personal Vehicle Finance</a></li>
+          <li><a href="/services">Refinancing</a></li>
+          <li><a href="/dealer-partners">Dealer F&amp;I Solutions</a></li>
+          <li><a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener">Commercial Finance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <div class="footer__contact">
+          <a href="tel:+27605267407">+27 60 526 7407</a>
+          <a href="mailto:admin@eazyfi.co.za">admin@eazyfi.co.za</a>
+          <span>191 Gouws Avenue, Raslouw AH, Centurion</span>
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- ── FOOTER ── -->
-  <footer>
-    <div class="footer__inner">
-      <div class="footer__grid footer__grid--4">
-        <div class="footer__col footer__col--brand">
-          <img src="js/images/logo/eazy-logo-white-540.webp" alt="Eazy F&I Solutions" class="footer__logo-img" width="180" height="180" loading="lazy" decoding="async" />
-          <p class="footer__brand-desc">Vehicle finance specialists serving South Africa with integrity and expertise.</p>
-        </div>
-        <div class="footer__col">
-          <h4>Navigation</h4>
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/services">Services</a></li>
-            <li><a href="/dealer-partners">Dealer Partners</a></li>
-            <li><a href="/about">About Us</a></li>
-            <li><a href="/contact">Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer__col">
-          <h4>Services</h4>
-          <ul>
-            <li><a href="/services">Personal Vehicle Finance</a></li>
-            <li><a href="/services">Refinancing</a></li>
-            <li><a href="/dealer-partners">Dealer F&amp;I Solutions</a></li>
-            <li><a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener">Commercial Finance</a></li>
-          </ul>
-        </div>
-        <div class="footer__col">
-          <h4>Contact</h4>
-          <div class="contact-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.56 3.37 2 2 0 0 1 3.54 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.52A16 16 0 0 0 15.48 16l.88-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23 17.29z"/></svg>
-            <a href="tel:+27605267407">+27 60 526 7407</a>
-          </div>
-          <div class="contact-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <a href="mailto:admin@eazyfi.co.za">admin@eazyfi.co.za</a>
-          </div>
-          <div class="contact-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>191 Gouws Avenue, Raslouw AH, Centurion</span>
-          </div>
-        </div>
-      </div>
-      <div class="footer__bottom">
-        <p class="footer__compliance">
-          <strong style="color:rgba(248,245,239,0.5);">Regulatory Notice:</strong> Eazy F&amp;I Solutions is an authorised Financial Services Provider (FSP) in terms of the Financial Advisory and Intermediary Services Act, 37 of 2002 (FAIS Act). FSP Licence No. 28260, mandated under IDA Risk Management (Pty) Ltd. We are committed to treating customers fairly and operating in full compliance with the National Credit Act (NCA) and the Protection of Personal Information Act (POPIA), Act 4 of 2013. Your personal information is processed securely and will not be shared without your consent.
-        </p>
-        <div class="footer__copy">
-          <span>&copy; <span data-year>2026</span> Eazy F&amp;I Solutions (Pty) Ltd. All rights reserved.<span class="footer__sep" aria-hidden="true"> &middot; </span><span class="footer__credit">Website by <a href="https://www.positionxero.com/">Position Xero</a></span></span>
-          <div class="footer__legal-links">
-            <a href="/privacy-policy">Privacy Policy</a>
-            <a href="/terms">Terms of Service</a>
-            <a href="documents/fsca-fsp-licence-28260.pdf" target="_blank" rel="noopener">FSP Licence</a>
-            <a href="documents/ida-representative-certificate.pdf" target="_blank" rel="noopener">Representative Certificate</a>
-          </div>
+    <div class="footer__wordmark" aria-hidden="true">Eazy</div>
+    <div class="footer__bottom">
+      <p class="footer__compliance"><strong>Regulatory Notice:</strong> Eazy F&amp;I Solutions is an authorised Financial Services Provider (FSP) in terms of the Financial Advisory and Intermediary Services Act, 37 of 2002 (FAIS Act). FSP Licence No. 28260, mandated under IDA Risk Management (Pty) Ltd. We are committed to treating customers fairly and operating in full compliance with the National Credit Act (NCA) and the Protection of Personal Information Act (POPIA), Act 4 of 2013. Your personal information is processed securely and will not be shared without your consent.</p>
+      <div class="footer__row">
+        <span>&copy; <span data-year>2026</span> Eazy F&amp;I Solutions (Pty) Ltd. All rights reserved. <span class="footer__credit">Website by <a href="https://www.positionxero.com/">Position Xero</a></span></span>
+        <div class="footer__legal">
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="documents/fsca-fsp-licence-28260.pdf" target="_blank" rel="noopener">FSP Licence</a>
+          <a href="documents/ida-representative-certificate.pdf" target="_blank" rel="noopener">Representative Certificate</a>
         </div>
         <a class="pref-source" href="https://www.google.com/preferences/source?q=eazyfi.co.za" target="_blank" rel="noopener" aria-label="Add Eazy F&amp;I as a preferred source on Google">
           <img src="/js/images/google-preferred-source-light.png" width="190" height="60" alt="Add as a preferred source on Google" loading="lazy" decoding="async">
         </a>
       </div>
     </div>
-  </footer>
-
-  <script src="js/main.js"></script>
+  </div>
+</footer>
+<div class="dock" aria-label="Quick actions">
+  <a class="dock__call" href="https://wa.me/27605267407"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
+  <a class="dock__apply" href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener">Apply Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</div>
+<script src="js/lenis.min.js?v=20261129a" defer></script>
+<script src="js/site.js?v=20261129a" defer></script>
 </body>
 </html>

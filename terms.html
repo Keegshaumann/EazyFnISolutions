@@ -2,14 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Google Analytics 4 (Position Xero clients) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P3R6J764GX"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090c11" />
+  <!-- Google Analytics 4 (Position Xero clients): only on the live domain, so previews never count as visits -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-P3R6J764GX');
+    if (location.hostname === 'eazyfi.co.za') {
+      var gs = document.createElement('script'); gs.async = true; gs.src = 'https://www.googletagmanager.com/gtag/js?id=G-P3R6J764GX'; document.head.appendChild(gs);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){dataLayer.push(arguments);};
+      gtag('js', new Date());
+      gtag('config', 'G-P3R6J764GX');
+    }
   </script>
   <title>Terms of Service — Eazy F&I Solutions</title>
   <meta name="description" content="Terms of Service for Eazy F&I Solutions. Please read these terms carefully before using our services." />
@@ -25,156 +28,57 @@
   <meta name="twitter:title" content="Terms of Service — Eazy F&I Solutions" />
   <meta name="twitter:description" content="Terms of Service for Eazy F&I Solutions. Please read these terms carefully before using our services." />
   <meta name="twitter:image" content="https://eazyfi.co.za/og-image.png" />
-  <link rel="stylesheet" href="css/styles.css?v=20261105a" />
+  <link rel="preload" href="css/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/site.css?v=20261129a" />
   <link rel="icon" href="favicon.ico?v=2" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2" />
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png?v=2" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
-  <style>
-    .legal-body {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    .legal-body h2 {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      font-weight: 600;
-      color: var(--white);
-      margin: 2.5rem 0 0.8rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .legal-body h2:first-of-type {
-      border-top: none;
-      padding-top: 0;
-      margin-top: 0;
-    }
-
-    .legal-body h3 {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--white);
-      margin: 1.5rem 0 0.5rem;
-    }
-
-    .legal-body p {
-      font-size: 0.92rem;
-      color: var(--white-dim);
-      line-height: 1.85;
-      margin-bottom: 1rem;
-    }
-
-    .legal-body ul {
-      list-style: disc;
-      padding-left: 1.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .legal-body ul li {
-      font-size: 0.92rem;
-      color: var(--white-dim);
-      line-height: 1.85;
-      margin-bottom: 0.3rem;
-    }
-
-    .legal-body a { color: var(--gold); text-decoration: underline; }
-    .legal-body a:hover { color: var(--gold-light); }
-
-    .legal-intro-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--gold);
-      border-radius: 4px;
-      padding: 1.5rem 2rem;
-      margin-bottom: 2.5rem;
-      font-size: 0.88rem;
-      color: var(--white-dim);
-      line-height: 1.7;
-    }
-
-    .legal-intro-box strong { color: var(--gold); }
-  </style>
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__eazy)document.documentElement.classList.remove('js');},3500);</script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <nav class="nav">
-    <div class="nav__inner">
-      <a href="/" class="nav__logo">
-        <img src="js/images/logo/eazy-logo-white-540.webp" alt="Eazy F&I Solutions" class="nav__logo-img" width="180" height="180" />
-      </a>
-      <div class="nav__links">
-        <a href="/">Home</a>
-        <a href="/services">Services</a>
-        <a href="/dealer-partners">Dealer Partners</a>
-        <a href="/about">About Us</a>
-        <a href="/contact" class="nav__cta">Get in Touch</a>
-      </div>
-      <a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener" class="nav__apply">Apply Now</a>
-      <button class="nav__hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-
-  <div class="nav__mobile">
-    <a href="/">Home</a>
-    <a href="/services">Services</a>
-    <a href="/dealer-partners">Dealer Partners</a>
-    <a href="/about">About Us</a>
-    <a href="/contact" class="nav__cta btn btn--gold">Get in Touch</a>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a href="/" class="nav__logo" aria-label="Eazy F&amp;I Solutions home">
+      <img src="js/images/logo/eazy-logo-white-540.webp" alt="Eazy F&amp;I Solutions" width="180" height="180" />
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="/">Home</a><a href="/services">Services</a><a href="/dealer-partners">Dealer Partners</a><a href="/about">About Us</a><a href="/contact" class="nav__cta">Get in Touch</a>
+    </nav>
+    <a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener" class="nav__apply">Apply Now</a>
+    <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="nav__burger-lines"><span></span><span></span><span></span></span></button>
   </div>
+</header>
+<nav class="menu" id="menu" aria-label="Mobile">
+  <a href="/">Home</a><a href="/services">Services</a><a href="/dealer-partners">Dealer Partners</a><a href="/about">About Us</a><a href="/contact">Get in Touch</a>
+  <a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener" class="btn btn--primary">Apply Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</nav>
+<main id="main-content" tabindex="-1">
+<section class="page-hero">
+  <div class="streaks" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="page-hero__mark" aria-hidden="true" data-parallax="0.12">§</div>
+  <div class="wrap">
+    <div class="eyebrow hero__eyebrow">Legal</div>
+    <h1><span class="split-line"><span>Terms of <em>Service</em></span></span></h1>
+    <p class="lead" data-reveal style="--d:2">Please read these terms carefully before using our services or submitting an application.</p>
+  </div>
+</section>
 
-  <!-- ── PAGE HERO ── -->
-  <section class="page-hero" id="main-content" tabindex="-1">
-    <div class="page-hero__inner">
-      <div class="eyebrow reveal">Legal</div>
-      <h1 class="display-heading reveal reveal--delay-1">Terms of <em>Service</em></h1>
-      <div class="divider reveal reveal--delay-2"></div>
-      <p class="lead reveal reveal--delay-3">Please read these terms carefully before using our services or submitting an application.</p>
-    </div>
-  </section>
-
-  <!-- ── CONTENT ── -->
-  <section class="section" style="padding-top:0;">
-    <div class="section__inner">
-      <div class="legal-body reveal">
-
-        <div class="legal-intro-box">
+<section class="section light">
+  <div class="wrap">
+    <article class="legal" data-reveal>
+<div class="legal-intro">
           <strong>Effective Date:</strong> 1 January 2025<br>
           <strong>Last Updated:</strong> 13 October 2026<br><br>
           These Terms of Service govern your use of the Eazy F&amp;I Solutions website and services. By using this website or submitting an enquiry or application, you agree to these terms. Eazy F&amp;I Solutions operates under FSP Licence No. 28260, mandated under IDA Risk Management (Pty) Ltd, as an authorised Financial Services Provider under the FAIS Act, 37 of 2002.
         </div>
-
-        <div class="legal-docs-box" style="margin:0 0 2.6rem; padding:1.8rem; background:var(--surface); border:1px solid var(--border); border-radius:4px;">
-          <strong style="color:var(--gold); font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; display:block; margin-bottom:0.5rem;">Regulatory &amp; Licensing Documents</strong>
-          <p style="font-size:0.85rem; color:var(--white-dim); margin-bottom:1.4rem; line-height:1.6;">Eazy F&amp;I Solutions renders services as an authorised representative under FSP Licence No. 28260, held by IDA Risk Management (Pty) Ltd. Our regulatory credentials are available for inspection below.</p>
-          <div style="display:flex; flex-wrap:wrap; gap:1rem;">
-            <a href="documents/fsca-fsp-licence-28260.pdf" target="_blank" rel="noopener" style="flex:1 1 240px; display:flex; align-items:center; gap:0.9rem; padding:1rem 1.2rem; background:var(--gold-dim); border:1px solid rgba(62,141,204,0.3); border-radius:4px; text-decoration:none; color:var(--white);">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="var(--gold)" stroke-width="1.7" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="9" y1="11" x2="13" y2="11"/></svg>
-              <span style="line-height:1.35;">
-                <span style="display:block; font-weight:600; font-size:0.9rem;">FSCA Provider Licence</span>
-                <span style="display:block; font-size:0.74rem; color:var(--white-dim);">Licence No. 28260 &middot; PDF</span>
-              </span>
-            </a>
-            <a href="documents/ida-representative-certificate.pdf" target="_blank" rel="noopener" style="flex:1 1 240px; display:flex; align-items:center; gap:0.9rem; padding:1rem 1.2rem; background:var(--gold-dim); border:1px solid rgba(62,141,204,0.3); border-radius:4px; text-decoration:none; color:var(--white);">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="var(--gold)" stroke-width="1.7" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="9" y1="11" x2="13" y2="11"/></svg>
-              <span style="line-height:1.35;">
-                <span style="display:block; font-weight:600; font-size:0.9rem;">Representative Certificate</span>
-                <span style="display:block; font-size:0.74rem; color:var(--white-dim);">IDA Risk Management &middot; PDF</span>
-              </span>
-            </a>
-          </div>
-        </div>
-
-        <h2>1. Acceptance of Terms</h2>
+        <div class="legal-docs"><div class="legal-docs__title">Regulatory &amp; Licensing Documents</div><p>Eazy F&amp;I Solutions renders services as an authorised representative under FSP Licence No. 28260, held by IDA Risk Management (Pty) Ltd. Our regulatory credentials are available for inspection below.</p><div class="legal-docs__links"><a class="doc-link" href="documents/fsca-fsp-licence-28260.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span><b>FSCA Provider Licence</b><small>Licence No. 28260 &middot; PDF</small></span></a><a class="doc-link" href="documents/ida-representative-certificate.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span><b>Representative Certificate</b><small>IDA Risk Management &middot; PDF</small></span></a></div></div>
+<h2>1. Acceptance of Terms</h2>
         <p>By accessing this website or using any of our services, you confirm that you have read, understood, and agree to be bound by these Terms of Service and our <a href="/privacy-policy">Privacy Policy</a>. If you do not agree to these terms, please do not use our website or services.</p>
         <p>These terms apply to all visitors, users, and applicants. We reserve the right to update these terms at any time. Continued use of our services after any changes constitutes acceptance of the revised terms.</p>
-
         <h2>2. Our Services</h2>
         <p>Eazy F&amp;I Solutions acts as an authorised financial intermediary — we do not lend money directly. Our services include:</p>
         <ul>
@@ -185,14 +89,11 @@
           <li>Supporting dealerships with F&amp;I (Finance &amp; Insurance) solutions</li>
         </ul>
         <p>Our services are limited to South Africa. All financial advice and intermediary services are provided by qualified, fit-and-proper representatives registered under FSP Licence No. 28260.</p>
-
         <h2>3. No Direct Lending</h2>
         <p>Eazy F&amp;I Solutions is not a bank or credit provider. We do not make lending decisions. All credit approvals, terms, and conditions are determined solely by the relevant lending institution. We do not guarantee that any application will be approved.</p>
-
         <h2>4. Fees</h2>
         <p>Our intermediary services are provided to individual applicants at no direct charge. We earn a commission from the lending institution upon successful conclusion of a finance agreement. This commission does not affect the interest rate or terms offered to you by the lender.</p>
         <p>For dealer partnerships, specific fee arrangements may be agreed in writing and will be set out in a separate dealer agreement.</p>
-
         <h2>5. Your Responsibilities</h2>
         <p>When using our services, you agree to:</p>
         <ul>
@@ -204,33 +105,25 @@
           <li>Comply with all applicable South African laws and regulations</li>
         </ul>
         <p>Providing false or misleading information may constitute fraud and could result in termination of services, legal action, and reporting to the relevant authorities and credit bureaux.</p>
-
         <h2>6. Application Process</h2>
         <p>Submitting an enquiry or application does not constitute a binding agreement or guarantee of finance approval. Applications are subject to the credit and affordability assessment criteria of the relevant lending institution and the requirements of the National Credit Act, 34 of 2005 (NCA).</p>
         <p>We will take reasonable steps to submit your application promptly, but we cannot guarantee specific processing times as these depend on the lending institution concerned.</p>
-
         <h2>7. National Credit Act Compliance</h2>
         <p>All credit-related services are provided in compliance with the NCA, Act 34 of 2005. We conduct responsible affordability assessments. We will not knowingly assist in arrangements that would result in over-indebtedness. You have the right to receive a pre-agreement statement and quotation before entering into any credit agreement.</p>
-
         <h2>8. Privacy &amp; Data Protection</h2>
         <p>Your use of our services is subject to our <a href="/privacy-policy">Privacy Policy</a>, which forms part of these Terms of Service. By using our services, you consent to the processing of your personal information as described in the Privacy Policy, in compliance with POPIA, Act 4 of 2013.</p>
-
         <h2>9. Website Use &amp; Intellectual Property</h2>
         <p>All content on this website — including text, graphics, logos, and design — is the property of Eazy F&amp;I Solutions (Pty) Ltd or its licensors and is protected by applicable intellectual property laws. You may not reproduce, distribute, or create derivative works from any content on this website without our prior written consent.</p>
         <p>This website is provided for informational purposes only. Content does not constitute financial advice. You should seek independent professional advice before entering into any financial arrangement.</p>
-
         <h2>10. Third-Party Links</h2>
         <p>Our website may contain links to third-party websites, including our online application portal. We are not responsible for the content, privacy practices, or terms of service of any third-party sites. Links are provided for convenience only and do not constitute endorsement.</p>
-
         <h2>11. Disclaimer of Warranties</h2>
         <p>This website and our services are provided on an "as is" and "as available" basis. To the fullest extent permitted by South African law, we disclaim all warranties, express or implied, including warranties of merchantability, fitness for a particular purpose, and non-infringement.</p>
         <p>We do not warrant that this website will be uninterrupted, error-free, or free of viruses or other harmful components.</p>
-
         <h2>12. Limitation of Liability</h2>
         <p>To the maximum extent permitted by applicable law, Eazy F&amp;I Solutions shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of our website or services, or from any finance application or arrangement.</p>
         <p>Our total liability to you for any claim arising from these terms or our services shall not exceed the amount of any fees paid by you to us (if any) in the 12 months preceding the claim.</p>
         <p>Nothing in these terms excludes liability for fraud, gross negligence, or any liability that cannot be excluded under South African law.</p>
-
         <h2>13. Complaints &amp; Dispute Resolution</h2>
         <p>If you have a complaint about our services, please contact us in the first instance at <a href="mailto:admin@eazyfi.co.za">admin@eazyfi.co.za</a>. We will acknowledge your complaint within 5 business days and aim to resolve it within 30 days.</p>
         <p>If you are not satisfied with our resolution, you may escalate to:</p>
@@ -238,10 +131,8 @@
           <li><strong>The Financial Sector Conduct Authority (FSCA):</strong> <a href="https://www.fsca.co.za" target="_blank" rel="noopener">www.fsca.co.za</a></li>
           <li><strong>The Ombud for Financial Services Providers (FAIS Ombud):</strong> <a href="https://www.faisombud.co.za" target="_blank" rel="noopener">www.faisombud.co.za</a></li>
         </ul>
-
         <h2>14. Governing Law</h2>
         <p>These Terms of Service are governed by the laws of the Republic of South Africa. Any disputes arising from these terms or our services shall be subject to the jurisdiction of the South African courts.</p>
-
         <h2>15. Contact Us</h2>
         <p>For any questions regarding these Terms of Service:</p>
         <ul>
@@ -249,74 +140,68 @@
           <li><strong>Phone:</strong> +27 60 526 7407</li>
           <li><strong>Address:</strong> 191 Gouws Avenue, Raslouw AH, Centurion</li>
         </ul>
-
+    </article>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <img src="js/images/logo/eazy-logo-white-540.webp" alt="Eazy F&amp;I Solutions" class="footer__logo" width="180" height="180" loading="lazy" decoding="async" />
+        <p class="footer__desc">Vehicle finance specialists serving South Africa with integrity and expertise.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/dealer-partners">Dealer Partners</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="/services">Personal Vehicle Finance</a></li>
+          <li><a href="/services">Refinancing</a></li>
+          <li><a href="/dealer-partners">Dealer F&amp;I Solutions</a></li>
+          <li><a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener">Commercial Finance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <div class="footer__contact">
+          <a href="tel:+27605267407">+27 60 526 7407</a>
+          <a href="mailto:admin@eazyfi.co.za">admin@eazyfi.co.za</a>
+          <span>191 Gouws Avenue, Raslouw AH, Centurion</span>
+        </div>
       </div>
     </div>
-  </section>
-
-  <!-- ── FOOTER ── -->
-  <footer>
-    <div class="footer__inner">
-      <div class="footer__grid footer__grid--4">
-        <div class="footer__col footer__col--brand">
-          <img src="js/images/logo/eazy-logo-white-540.webp" alt="Eazy F&I Solutions" class="footer__logo-img" width="180" height="180" loading="lazy" decoding="async" />
-          <p class="footer__brand-desc">Vehicle finance specialists serving South Africa with integrity and expertise.</p>
-        </div>
-        <div class="footer__col">
-          <h4>Navigation</h4>
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/services">Services</a></li>
-            <li><a href="/dealer-partners">Dealer Partners</a></li>
-            <li><a href="/about">About Us</a></li>
-            <li><a href="/contact">Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer__col">
-          <h4>Services</h4>
-          <ul>
-            <li><a href="/services">Personal Vehicle Finance</a></li>
-            <li><a href="/services">Refinancing</a></li>
-            <li><a href="/dealer-partners">Dealer F&amp;I Solutions</a></li>
-            <li><a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener">Commercial Finance</a></li>
-          </ul>
-        </div>
-        <div class="footer__col">
-          <h4>Contact</h4>
-          <div class="contact-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.56 3.37 2 2 0 0 1 3.54 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.52A16 16 0 0 0 15.48 16l.88-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23 17.29z"/></svg>
-            <a href="tel:+27605267407">+27 60 526 7407</a>
-          </div>
-          <div class="contact-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <a href="mailto:admin@eazyfi.co.za">admin@eazyfi.co.za</a>
-          </div>
-          <div class="contact-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>191 Gouws Avenue, Raslouw AH, Centurion</span>
-          </div>
-        </div>
-      </div>
-      <div class="footer__bottom">
-        <p class="footer__compliance">
-          <strong style="color:rgba(248,245,239,0.5);">Regulatory Notice:</strong> Eazy F&amp;I Solutions is an authorised Financial Services Provider (FSP) in terms of the Financial Advisory and Intermediary Services Act, 37 of 2002 (FAIS Act). FSP Licence No. 28260, mandated under IDA Risk Management (Pty) Ltd. We are committed to treating customers fairly and operating in full compliance with the National Credit Act (NCA) and the Protection of Personal Information Act (POPIA), Act 4 of 2013. Your personal information is processed securely and will not be shared without your consent.
-        </p>
-        <div class="footer__copy">
-          <span>&copy; <span data-year>2026</span> Eazy F&amp;I Solutions (Pty) Ltd. All rights reserved.<span class="footer__sep" aria-hidden="true"> &middot; </span><span class="footer__credit">Website by <a href="https://www.positionxero.com/">Position Xero</a></span></span>
-          <div class="footer__legal-links">
-            <a href="/privacy-policy">Privacy Policy</a>
-            <a href="/terms">Terms of Service</a>
-            <a href="documents/fsca-fsp-licence-28260.pdf" target="_blank" rel="noopener">FSP Licence</a>
-            <a href="documents/ida-representative-certificate.pdf" target="_blank" rel="noopener">Representative Certificate</a>
-          </div>
+    <div class="footer__wordmark" aria-hidden="true">Eazy</div>
+    <div class="footer__bottom">
+      <p class="footer__compliance"><strong>Regulatory Notice:</strong> Eazy F&amp;I Solutions is an authorised Financial Services Provider (FSP) in terms of the Financial Advisory and Intermediary Services Act, 37 of 2002 (FAIS Act). FSP Licence No. 28260, mandated under IDA Risk Management (Pty) Ltd. We are committed to treating customers fairly and operating in full compliance with the National Credit Act (NCA) and the Protection of Personal Information Act (POPIA), Act 4 of 2013. Your personal information is processed securely and will not be shared without your consent.</p>
+      <div class="footer__row">
+        <span>&copy; <span data-year>2026</span> Eazy F&amp;I Solutions (Pty) Ltd. All rights reserved. <span class="footer__credit">Website by <a href="https://www.positionxero.com/">Position Xero</a></span></span>
+        <div class="footer__legal">
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="documents/fsca-fsp-licence-28260.pdf" target="_blank" rel="noopener">FSP Licence</a>
+          <a href="documents/ida-representative-certificate.pdf" target="_blank" rel="noopener">Representative Certificate</a>
         </div>
         <a class="pref-source" href="https://www.google.com/preferences/source?q=eazyfi.co.za" target="_blank" rel="noopener" aria-label="Add Eazy F&amp;I as a preferred source on Google">
           <img src="/js/images/google-preferred-source-light.png" width="190" height="60" alt="Add as a preferred source on Google" loading="lazy" decoding="async">
         </a>
       </div>
     </div>
-  </footer>
-
-  <script src="js/main.js"></script>
+  </div>
+</footer>
+<div class="dock" aria-label="Quick actions">
+  <a class="dock__call" href="https://wa.me/27605267407"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
+  <a class="dock__apply" href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener">Apply Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</div>
+<script src="js/lenis.min.js?v=20261129a" defer></script>
+<script src="js/site.js?v=20261129a" defer></script>
 </body>
 </html>

@@ -2,14 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Google Analytics 4 (Position Xero clients) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P3R6J764GX"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090c11" />
+  <!-- Google Analytics 4 (Position Xero clients): only on the live domain, so previews never count as visits -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-P3R6J764GX');
+    if (location.hostname === 'eazyfi.co.za') {
+      var gs = document.createElement('script'); gs.async = true; gs.src = 'https://www.googletagmanager.com/gtag/js?id=G-P3R6J764GX'; document.head.appendChild(gs);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){dataLayer.push(arguments);};
+      gtag('js', new Date());
+      gtag('config', 'G-P3R6J764GX');
+    }
   </script>
   <title>Privacy Policy — Eazy F&I Solutions</title>
   <meta name="description" content="Privacy Policy for Eazy F&I Solutions. How we collect, use, and protect your personal information in compliance with POPIA." />
@@ -25,134 +28,55 @@
   <meta name="twitter:title" content="Privacy Policy — Eazy F&I Solutions" />
   <meta name="twitter:description" content="Privacy Policy for Eazy F&I Solutions. How we collect, use, and protect your personal information in compliance with POPIA." />
   <meta name="twitter:image" content="https://eazyfi.co.za/og-image.png" />
-  <link rel="stylesheet" href="css/styles.css?v=20261105a" />
+  <link rel="preload" href="css/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/site.css?v=20261129a" />
   <link rel="icon" href="favicon.ico?v=2" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2" />
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png?v=2" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
-  <style>
-    .legal-body {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    .legal-body h2 {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      font-weight: 600;
-      color: var(--white);
-      margin: 2.5rem 0 0.8rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .legal-body h2:first-of-type {
-      border-top: none;
-      padding-top: 0;
-      margin-top: 0;
-    }
-
-    .legal-body h3 {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--white);
-      margin: 1.5rem 0 0.5rem;
-    }
-
-    .legal-body p {
-      font-size: 0.92rem;
-      color: var(--white-dim);
-      line-height: 1.85;
-      margin-bottom: 1rem;
-    }
-
-    .legal-body ul {
-      list-style: disc;
-      padding-left: 1.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .legal-body ul li {
-      font-size: 0.92rem;
-      color: var(--white-dim);
-      line-height: 1.85;
-      margin-bottom: 0.3rem;
-    }
-
-    .legal-body a { color: var(--gold); text-decoration: underline; }
-    .legal-body a:hover { color: var(--gold-light); }
-
-    .legal-intro-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--gold);
-      border-radius: 4px;
-      padding: 1.5rem 2rem;
-      margin-bottom: 2.5rem;
-      font-size: 0.88rem;
-      color: var(--white-dim);
-      line-height: 1.7;
-    }
-
-    .legal-intro-box strong { color: var(--gold); }
-  </style>
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__eazy)document.documentElement.classList.remove('js');},3500);</script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <nav class="nav">
-    <div class="nav__inner">
-      <a href="/" class="nav__logo">
-        <img src="js/images/logo/eazy-logo-white-540.webp" alt="Eazy F&I Solutions" class="nav__logo-img" width="180" height="180" />
-      </a>
-      <div class="nav__links">
-        <a href="/">Home</a>
-        <a href="/services">Services</a>
-        <a href="/dealer-partners">Dealer Partners</a>
-        <a href="/about">About Us</a>
-        <a href="/contact" class="nav__cta">Get in Touch</a>
-      </div>
-      <a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener" class="nav__apply">Apply Now</a>
-      <button class="nav__hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-
-  <div class="nav__mobile">
-    <a href="/">Home</a>
-    <a href="/services">Services</a>
-    <a href="/dealer-partners">Dealer Partners</a>
-    <a href="/about">About Us</a>
-    <a href="/contact" class="nav__cta btn btn--gold">Get in Touch</a>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a href="/" class="nav__logo" aria-label="Eazy F&amp;I Solutions home">
+      <img src="js/images/logo/eazy-logo-white-540.webp" alt="Eazy F&amp;I Solutions" width="180" height="180" />
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="/">Home</a><a href="/services">Services</a><a href="/dealer-partners">Dealer Partners</a><a href="/about">About Us</a><a href="/contact" class="nav__cta">Get in Touch</a>
+    </nav>
+    <a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener" class="nav__apply">Apply Now</a>
+    <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="nav__burger-lines"><span></span><span></span><span></span></span></button>
   </div>
+</header>
+<nav class="menu" id="menu" aria-label="Mobile">
+  <a href="/">Home</a><a href="/services">Services</a><a href="/dealer-partners">Dealer Partners</a><a href="/about">About Us</a><a href="/contact">Get in Touch</a>
+  <a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener" class="btn btn--primary">Apply Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</nav>
+<main id="main-content" tabindex="-1">
+<section class="page-hero">
+  <div class="streaks" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="page-hero__mark" aria-hidden="true" data-parallax="0.12">§</div>
+  <div class="wrap">
+    <div class="eyebrow hero__eyebrow">Legal</div>
+    <h1><span class="split-line"><span>Privacy <em>Policy</em></span></span></h1>
+    <p class="lead" data-reveal style="--d:2">How Eazy F&amp;I Solutions collects, uses, and protects your personal information.</p>
+  </div>
+</section>
 
-  <!-- ── PAGE HERO ── -->
-  <section class="page-hero" id="main-content" tabindex="-1">
-    <div class="page-hero__inner">
-      <div class="eyebrow reveal">Legal</div>
-      <h1 class="display-heading reveal reveal--delay-1">Privacy <em>Policy</em></h1>
-      <div class="divider reveal reveal--delay-2"></div>
-      <p class="lead reveal reveal--delay-3">How Eazy F&amp;I Solutions collects, uses, and protects your personal information.</p>
-    </div>
-  </section>
-
-  <!-- ── CONTENT ── -->
-  <section class="section" style="padding-top:0;">
-    <div class="section__inner">
-      <div class="legal-body reveal">
-
-        <div class="legal-intro-box">
+<section class="section light">
+  <div class="wrap">
+    <article class="legal" data-reveal>
+<div class="legal-intro">
           <strong>Effective Date:</strong> 1 January 2025<br>
           <strong>Last Updated:</strong> 13 October 2026<br><br>
           This Privacy Policy applies to Eazy F&amp;I Solutions, FSP Licence No. 28260, mandated under IDA Risk Management (Pty) Ltd, an authorised Financial Services Provider under the Financial Advisory and Intermediary Services Act, 37 of 2002 (FAIS Act). We are committed to processing your personal information in compliance with the Protection of Personal Information Act, 4 of 2013 (POPIA).
         </div>
-
         <h2>1. Who We Are</h2>
         <p>Eazy F&amp;I Solutions (Pty) Ltd is a vehicle finance intermediary operating in South Africa. We act as an intermediary between you and lending institutions — we do not lend money directly. Our physical address is 191 Gouws Avenue, Raslouw AH, Centurion. You can contact our Information Officer at <a href="mailto:admin@eazyfi.co.za">admin@eazyfi.co.za</a>.</p>
-
         <h2>2. Information We Collect</h2>
         <p>We may collect and process the following categories of personal information:</p>
         <ul>
@@ -164,7 +88,6 @@
           <li><strong>Communication data:</strong> Records of correspondence and enquiries submitted via our website or other channels</li>
           <li><strong>Technical data:</strong> IP address, browser type, pages visited, and cookies (see Section 9)</li>
         </ul>
-
         <h2>3. How We Collect Your Information</h2>
         <p>We collect personal information directly from you when you:</p>
         <ul>
@@ -174,7 +97,6 @@
           <li>Enter into a service agreement with us</li>
         </ul>
         <p>We may also receive information from third parties such as credit bureaux and our dealer partner network, where permitted by law and with your knowledge.</p>
-
         <h2>4. Why We Process Your Information</h2>
         <p>We process your personal information for the following purposes:</p>
         <ul>
@@ -186,7 +108,6 @@
           <li>To respond to general enquiries</li>
           <li>To improve our services and website (using anonymised or aggregated data)</li>
         </ul>
-
         <h2>5. Legal Basis for Processing</h2>
         <p>We process your personal information on the following lawful grounds under POPIA:</p>
         <ul>
@@ -195,7 +116,6 @@
           <li><strong>Legal obligation:</strong> Where we are required by law to process your information (e.g., under the FAIS Act or NCA)</li>
           <li><strong>Legitimate interest:</strong> Where processing is necessary for our legitimate business interests, provided these are not overridden by your rights</li>
         </ul>
-
         <h2>6. Sharing Your Information</h2>
         <p>We do not sell your personal information. We may share your information with:</p>
         <ul>
@@ -206,7 +126,6 @@
           <li><strong>Service providers:</strong> Third-party technology and administrative service providers who assist us in operating our business, subject to appropriate data processing agreements</li>
         </ul>
         <p>All third parties with whom we share data are required to handle your information securely and in accordance with applicable law.</p>
-
         <h2>7. Data Retention</h2>
         <p>We retain your personal information for as long as necessary to fulfil the purpose for which it was collected, or as required by law. Generally:</p>
         <ul>
@@ -215,7 +134,6 @@
           <li>Records subject to legal hold are retained until the matter is resolved</li>
         </ul>
         <p>Once no longer required, personal information is securely deleted or anonymised.</p>
-
         <h2>8. Your Rights Under POPIA</h2>
         <p>You have the following rights regarding your personal information:</p>
         <ul>
@@ -227,7 +145,6 @@
           <li><strong>Right to lodge a complaint:</strong> You may lodge a complaint with the Information Regulator of South Africa</li>
         </ul>
         <p>To exercise any of these rights, contact us at <a href="mailto:admin@eazyfi.co.za">admin@eazyfi.co.za</a>. We will respond within 30 days.</p>
-
         <h2>9. Cookies</h2>
         <p>Our website uses cookies to improve your browsing experience. Cookies are small text files stored on your device. We use:</p>
         <ul>
@@ -235,17 +152,13 @@
           <li><strong>Analytics cookies:</strong> Help us understand how visitors use our website (using anonymised data)</li>
         </ul>
         <p>You can control cookies through your browser settings. Disabling certain cookies may affect website functionality.</p>
-
         <h2>10. Security</h2>
         <p>We implement appropriate technical and organisational measures to protect your personal information against unauthorised access, loss, or misuse. However, no transmission over the internet is completely secure, and we cannot guarantee the absolute security of information transmitted to our website.</p>
         <p>In the event of a data breach that poses a risk to your rights and freedoms, we will notify you and the Information Regulator as required by POPIA.</p>
-
         <h2>11. Children's Privacy</h2>
         <p>Our services are intended for adults. We do not knowingly collect personal information from individuals under the age of 18. If you believe we have inadvertently collected such information, please contact us immediately.</p>
-
         <h2>12. Changes to This Policy</h2>
         <p>We may update this Privacy Policy from time to time. The updated version will be published on our website with a revised effective date. We encourage you to review this policy periodically.</p>
-
         <h2>13. How to Contact Us &amp; Complaints</h2>
         <p>For privacy-related queries or to exercise your rights, contact our Information Officer:</p>
         <ul>
@@ -261,74 +174,68 @@
         <ul>
           <li>Website: <a href="https://www.fsca.co.za" target="_blank" rel="noopener">www.fsca.co.za</a></li>
         </ul>
-
+    </article>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <img src="js/images/logo/eazy-logo-white-540.webp" alt="Eazy F&amp;I Solutions" class="footer__logo" width="180" height="180" loading="lazy" decoding="async" />
+        <p class="footer__desc">Vehicle finance specialists serving South Africa with integrity and expertise.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/dealer-partners">Dealer Partners</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="/services">Personal Vehicle Finance</a></li>
+          <li><a href="/services">Refinancing</a></li>
+          <li><a href="/dealer-partners">Dealer F&amp;I Solutions</a></li>
+          <li><a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener">Commercial Finance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <div class="footer__contact">
+          <a href="tel:+27605267407">+27 60 526 7407</a>
+          <a href="mailto:admin@eazyfi.co.za">admin@eazyfi.co.za</a>
+          <span>191 Gouws Avenue, Raslouw AH, Centurion</span>
+        </div>
       </div>
     </div>
-  </section>
-
-  <!-- ── FOOTER ── -->
-  <footer>
-    <div class="footer__inner">
-      <div class="footer__grid footer__grid--4">
-        <div class="footer__col footer__col--brand">
-          <img src="js/images/logo/eazy-logo-white-540.webp" alt="Eazy F&I Solutions" class="footer__logo-img" width="180" height="180" loading="lazy" decoding="async" />
-          <p class="footer__brand-desc">Vehicle finance specialists serving South Africa with integrity and expertise.</p>
-        </div>
-        <div class="footer__col">
-          <h4>Navigation</h4>
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/services">Services</a></li>
-            <li><a href="/dealer-partners">Dealer Partners</a></li>
-            <li><a href="/about">About Us</a></li>
-            <li><a href="/contact">Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer__col">
-          <h4>Services</h4>
-          <ul>
-            <li><a href="/services">Personal Vehicle Finance</a></li>
-            <li><a href="/services">Refinancing</a></li>
-            <li><a href="/dealer-partners">Dealer F&amp;I Solutions</a></li>
-            <li><a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener">Commercial Finance</a></li>
-          </ul>
-        </div>
-        <div class="footer__col">
-          <h4>Contact</h4>
-          <div class="contact-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.56 3.37 2 2 0 0 1 3.54 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.52A16 16 0 0 0 15.48 16l.88-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23 17.29z"/></svg>
-            <a href="tel:+27605267407">+27 60 526 7407</a>
-          </div>
-          <div class="contact-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <a href="mailto:admin@eazyfi.co.za">admin@eazyfi.co.za</a>
-          </div>
-          <div class="contact-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>191 Gouws Avenue, Raslouw AH, Centurion</span>
-          </div>
-        </div>
-      </div>
-      <div class="footer__bottom">
-        <p class="footer__compliance">
-          <strong style="color:rgba(248,245,239,0.5);">Regulatory Notice:</strong> Eazy F&amp;I Solutions is an authorised Financial Services Provider (FSP) in terms of the Financial Advisory and Intermediary Services Act, 37 of 2002 (FAIS Act). FSP Licence No. 28260, mandated under IDA Risk Management (Pty) Ltd. We are committed to treating customers fairly and operating in full compliance with the National Credit Act (NCA) and the Protection of Personal Information Act (POPIA), Act 4 of 2013. Your personal information is processed securely and will not be shared without your consent.
-        </p>
-        <div class="footer__copy">
-          <span>&copy; <span data-year>2026</span> Eazy F&amp;I Solutions (Pty) Ltd. All rights reserved.<span class="footer__sep" aria-hidden="true"> &middot; </span><span class="footer__credit">Website by <a href="https://www.positionxero.com/">Position Xero</a></span></span>
-          <div class="footer__legal-links">
-            <a href="/privacy-policy">Privacy Policy</a>
-            <a href="/terms">Terms of Service</a>
-            <a href="documents/fsca-fsp-licence-28260.pdf" target="_blank" rel="noopener">FSP Licence</a>
-            <a href="documents/ida-representative-certificate.pdf" target="_blank" rel="noopener">Representative Certificate</a>
-          </div>
+    <div class="footer__wordmark" aria-hidden="true">Eazy</div>
+    <div class="footer__bottom">
+      <p class="footer__compliance"><strong>Regulatory Notice:</strong> Eazy F&amp;I Solutions is an authorised Financial Services Provider (FSP) in terms of the Financial Advisory and Intermediary Services Act, 37 of 2002 (FAIS Act). FSP Licence No. 28260, mandated under IDA Risk Management (Pty) Ltd. We are committed to treating customers fairly and operating in full compliance with the National Credit Act (NCA) and the Protection of Personal Information Act (POPIA), Act 4 of 2013. Your personal information is processed securely and will not be shared without your consent.</p>
+      <div class="footer__row">
+        <span>&copy; <span data-year>2026</span> Eazy F&amp;I Solutions (Pty) Ltd. All rights reserved. <span class="footer__credit">Website by <a href="https://www.positionxero.com/">Position Xero</a></span></span>
+        <div class="footer__legal">
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="documents/fsca-fsp-licence-28260.pdf" target="_blank" rel="noopener">FSP Licence</a>
+          <a href="documents/ida-representative-certificate.pdf" target="_blank" rel="noopener">Representative Certificate</a>
         </div>
         <a class="pref-source" href="https://www.google.com/preferences/source?q=eazyfi.co.za" target="_blank" rel="noopener" aria-label="Add Eazy F&amp;I as a preferred source on Google">
           <img src="/js/images/google-preferred-source-light.png" width="190" height="60" alt="Add as a preferred source on Google" loading="lazy" decoding="async">
         </a>
       </div>
     </div>
-  </footer>
-
-  <script src="js/main.js"></script>
+  </div>
+</footer>
+<div class="dock" aria-label="Quick actions">
+  <a class="dock__call" href="https://wa.me/27605267407"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
+  <a class="dock__apply" href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener">Apply Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</div>
+<script src="js/lenis.min.js?v=20261129a" defer></script>
+<script src="js/site.js?v=20261129a" defer></script>
 </body>
 </html>

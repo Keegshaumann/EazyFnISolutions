@@ -2,14 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Google Analytics 4 (Position Xero clients) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P3R6J764GX"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090c11" />
+  <!-- Google Analytics 4 (Position Xero clients): only on the live domain, so previews never count as visits -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-P3R6J764GX');
+    if (location.hostname === 'eazyfi.co.za') {
+      var gs = document.createElement('script'); gs.async = true; gs.src = 'https://www.googletagmanager.com/gtag/js?id=G-P3R6J764GX'; document.head.appendChild(gs);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){dataLayer.push(arguments);};
+      gtag('js', new Date());
+      gtag('config', 'G-P3R6J764GX');
+    }
   </script>
   <title>Vehicle Finance Broker in Centurion | Eazy F&I Solutions</title>
   <meta name="description" content="Eazy F&I Solutions in Centurion sends one application to multiple banks and financiers for new, used and business vehicle finance. Apply online." />
@@ -25,974 +28,286 @@
   <meta name="twitter:title" content="Vehicle Finance Broker in Centurion | Eazy F&I Solutions" />
   <meta name="twitter:description" content="Eazy F&I Solutions in Centurion sends one application to multiple banks and financiers for new, used and business vehicle finance. Apply online." />
   <meta name="twitter:image" content="https://eazyfi.co.za/og-image.png" />
-  <link rel="stylesheet" href="css/styles.css?v=20261105a" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://eazyfi.co.za/#organization",
+          "name": "Eazy F&I Solutions",
+          "legalName": "Eazy F&I Solutions (Pty) Ltd",
+          "url": "https://eazyfi.co.za/",
+          "logo": "https://eazyfi.co.za/js/images/TRANSPARENT%20BLACK.png"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://eazyfi.co.za/#website",
+          "name": "Eazy F&I Solutions",
+          "url": "https://eazyfi.co.za/",
+          "publisher": { "@id": "https://eazyfi.co.za/#organization" }
+        }
+      ]
+    }
+    </script>
+  <link rel="preload" href="css/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/site.css?v=20261129a" />
   <link rel="icon" href="favicon.ico?v=2" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2" />
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png?v=2" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
-  <style>
-    /* ── HOME-SPECIFIC ── */
-    .hero {
-      min-height: 110vh;
-      display: flex;
-      align-items: center;
-      padding: calc(var(--nav-h) + 40px) var(--gutter) clamp(120px, 15vw, 180px);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero__bg {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .hero__bg::before {
-      content: '';
-      position: absolute;
-      top: -20%; right: -10%;
-      width: 700px; height: 700px;
-      background: radial-gradient(ellipse, rgba(40,110,230,0.12) 0%, transparent 65%);
-      border-radius: 50%;
-    }
-
-    .hero__bg::after {
-      content: '';
-      position: absolute;
-      bottom: -10%; left: -5%;
-      width: 500px; height: 500px;
-      background: radial-gradient(ellipse, rgba(40,110,230,0.12) 0%, transparent 65%);
-      border-radius: 50%;
-    }
-
-    /* Decorative geometric line */
-    .hero__line {
-      position: absolute;
-      top: 0; right: 240px;
-      width: 1px; height: 100%;
-      background: linear-gradient(180deg, transparent 0%, rgba(40,110,230,0.12) 30%, rgba(40,110,230,0.12) 70%, transparent 100%);
-    }
-
-    .hero__inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      align-items: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero__left { max-width: 580px; }
-
-    .hero__eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.7rem;
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.1s var(--ease-out) forwards;
-    }
-
-    .hero__eyebrow::before {
-      content: '';
-      width: 28px; height: 1px;
-      background: var(--gold);
-    }
-
-    .hero__heading {
-      font-family: var(--font-display);
-      font-size: clamp(2.8rem, 5.5vw, 4.8rem);
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.025em;
-      margin-bottom: 1.6rem;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.2s var(--ease-out) forwards;
-    }
-
-    .hero__heading em {
-      font-style: italic;
-      color: var(--gold);
-    }
-
-    .hero__sub {
-      font-size: clamp(1rem, 1.5vw, 1.1rem);
-      color: var(--white-dim);
-      line-height: 1.8;
-      margin-bottom: 2.5rem;
-      max-width: 480px;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.3s var(--ease-out) forwards;
-    }
-
-    .hero__actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.4s var(--ease-out) forwards;
-    }
-
-    .hero__right {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      opacity: 0;
-      animation: fadeRight 0.9s 0.3s var(--ease-out) forwards;
-    }
-
-    .audience-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 2.2rem 2.4rem;
-      transition: border-color 0.3s, background 0.3s;
-      position: relative;
-    }
-
-    .audience-card:first-child { border-radius: 4px 4px 0 0; }
-    .audience-card:last-child  { border-radius: 0 0 4px 4px; }
-
-    .audience-card::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 3px;
-      background: var(--gold);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .audience-card:hover {
-      border-color: rgba(40,110,230,0.12);
-      background: var(--surface-2);
-    }
-
-    .audience-card:hover::before { opacity: 1; }
-
-    .audience-card__label {
-      font-size: 0.65rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 500;
-      margin-bottom: 0.5rem;
-    }
-
-    .audience-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin-bottom: 0.6rem;
-    }
-
-    .audience-card p {
-      font-size: 0.85rem;
-      color: var(--white-dim);
-      margin-bottom: 1.2rem;
-      line-height: 1.6;
-    }
-
-    .audience-card .link-arrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--gold);
-      transition: gap 0.2s;
-    }
-
-    .audience-card .link-arrow:hover { gap: 0.7rem; }
-
-    .audience-card .link-arrow svg { width: 14px; height: 14px; }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(28px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeRight {
-      from { opacity: 0; transform: translateX(28px); }
-      to   { opacity: 1; transform: translateX(0); }
-    }
-
-    /* Trust bar */
-    .trust-bar {
-      background: var(--deep);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 1.4rem var(--gutter);
-    }
-
-    .trust-bar__inner {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 0.78rem;
-      color: var(--white-dim);
-    }
-
-    .trust-item svg { width: 16px; height: 16px; color: var(--gold); flex-shrink: 0; }
-
-    /* Stats section */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      overflow: hidden;
-      margin-top: 4rem;
-    }
-
-    .stats-grid .stat-block { border-radius: 0; border: none; }
-
-    /* Why section */
-    .why-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border-radius: 4px;
-      overflow: hidden;
-      margin-top: 3rem;
-    }
-
-    .why-grid .card { border-radius: 0; border: none; background: var(--surface); }
-
-    /* Process section */
-    .process {
-      background: var(--deep);
-    }
-
-    .process__steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0;
-      margin-top: 3.5rem;
-      position: relative;
-    }
-
-    .process__steps::before {
-      content: '';
-      position: absolute;
-      top: 36px; left: 10%; right: 10%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-
-    .process__step {
-      text-align: center;
-      padding: 0 1.5rem;
-      position: relative;
-    }
-
-    .process__num {
-      width: 72px; height: 72px;
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1.5rem;
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--gold);
-      background: var(--deep);
-      position: relative;
-      z-index: 1;
-    }
-
-    .process__step h3 {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-
-    .process__step p {
-      font-size: 0.85rem;
-      color: var(--white-dim);
-      line-height: 1.6;
-    }
-
-    /* CTA Banner */
-    .cta-banner {
-      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: clamp(3rem, 5vw, 5rem) clamp(2rem, 5vw, 5rem);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cta-banner::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 50%; transform: translateX(-50%);
-      width: 60%; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-
-    .cta-banner::after {
-      content: '';
-      position: absolute;
-      bottom: -80px; right: -80px;
-      width: 300px; height: 300px;
-      background: radial-gradient(ellipse, rgba(40,110,230,0.12) 0%, transparent 70%);
-      border-radius: 50%;
-    }
-
-    @media (max-width: 860px) {
-      .hero__inner { grid-template-columns: 1fr; gap: 3rem; }
-      .hero__right { animation: fadeUp 0.9s 0.4s var(--ease-out) forwards; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .process__steps { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
-      .process__steps::before { display: none; }
-      .why-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 600px) {
-      .stats-grid { grid-template-columns: 1fr; }
-      .trust-bar__inner { justify-content: center; }
-      /* The four steps stayed in two columns on a phone, about fifteen
-         characters a line; one column, like the stats above (15 October
-         2026 mobile review). */
-      .process__steps { grid-template-columns: 1fr; }
-    }
-  </style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://eazyfi.co.za/#organization",
-        "name": "Eazy F&I Solutions",
-        "legalName": "Eazy F&I Solutions (Pty) Ltd",
-        "url": "https://eazyfi.co.za/",
-        "logo": "https://eazyfi.co.za/js/images/TRANSPARENT%20BLACK.png"
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://eazyfi.co.za/#website",
-        "name": "Eazy F&I Solutions",
-        "url": "https://eazyfi.co.za/",
-        "publisher": { "@id": "https://eazyfi.co.za/#organization" }
-      }
-    ]
-  }
-  </script>
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__eazy)document.documentElement.classList.remove('js');},3500);</script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <!-- ── NAV ── -->
-  <nav class="nav">
-    <div class="nav__inner">
-      <a href="/" class="nav__logo">
-        <img src="js/images/logo/eazy-logo-white-540.webp" alt="Eazy F&I Solutions" class="nav__logo-img" width="180" height="180" />
-      </a>
-      <div class="nav__links">
-        <a href="/" class="active">Home</a>
-        <a href="/services">Services</a>
-        <a href="/dealer-partners">Dealer Partners</a>
-        <a href="/about">About Us</a>
-        <a href="/contact" class="nav__cta">Get in Touch</a>
-      </div>
-      <a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener" class="nav__apply">Apply Now</a>
-      <button class="nav__hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Mobile nav -->
-  <div class="nav__mobile">
-    <a href="/">Home</a>
-    <a href="/services">Services</a>
-    <a href="/dealer-partners">Dealer Partners</a>
-    <a href="/about">About Us</a>
-    <a href="/contact" class="nav__cta btn btn--gold">Get in Touch</a>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a href="/" class="nav__logo" aria-label="Eazy F&amp;I Solutions home">
+      <img src="js/images/logo/eazy-logo-white-540.webp" alt="Eazy F&amp;I Solutions" width="180" height="180" />
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="/" aria-current="page">Home</a><a href="/services">Services</a><a href="/dealer-partners">Dealer Partners</a><a href="/about">About Us</a><a href="/contact" class="nav__cta">Get in Touch</a>
+    </nav>
+    <a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener" class="nav__apply">Apply Now</a>
+    <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="nav__burger-lines"><span></span><span></span><span></span></span></button>
   </div>
-
-  <!-- ── HERO ── -->
-  <section class="hero" id="main-content" tabindex="-1">
-    <div class="hero__bg"></div>
-    <div class="hero__line"></div>
-    <div class="hero__inner">
-      <div class="hero__left">
-        <div class="hero__eyebrow">We keep it simple, plan it properly and do what we say</div>
-        <h1 class="hero__heading">
-          Vehicle finance broker<br><em>in Centurion.</em>
-        </h1>
-        <p class="hero__sub">
-          We connect South Africans with vehicle finance that works, and we give dealerships the tools to close more deals, faster. Plain talk, straight answers, and we get it done.
-        </p>
-        <div class="hero__actions">
-          <a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener" class="btn btn--gold">
-            Apply Now
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-          <a href="/services" class="btn btn--outline">Our Services</a>
-        </div>
-      </div>
-      <div class="hero__right">
-        <div class="audience-card">
-          <div class="audience-card__label">For Individuals</div>
-          <h3>Your next vehicle, financed right</h3>
-          <p>Your first car or an upgrade: we handle the finance side so you get the best possible deal with minimum stress.</p>
-          <a href="/services" class="link-arrow">
-            Explore personal finance
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-        </div>
-        <div class="audience-card">
-          <div class="audience-card__label">For Dealerships</div>
-          <h3>More Approvals. More Profit.<br>Less Hassle.</h3>
-          <p>Partner with us to maximise your floor approvals and grow your F&I revenue, without the administrative burden.</p>
-          <a href="/dealer-partners" class="link-arrow">
-            Become a dealer partner
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-        </div>
+</header>
+<nav class="menu" id="menu" aria-label="Mobile">
+  <a href="/" aria-current="page">Home</a><a href="/services">Services</a><a href="/dealer-partners">Dealer Partners</a><a href="/about">About Us</a><a href="/contact">Get in Touch</a>
+  <a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener" class="btn btn--primary">Apply Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</nav>
+<main id="main-content" tabindex="-1">
+<!-- HERO: one application, many lenders -->
+<section class="hero">
+  <div class="hero__floor" aria-hidden="true"></div>
+  <div class="streaks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap hero__grid">
+    <div>
+      <div class="eyebrow hero__eyebrow">We keep it simple, plan it properly and do what we say</div>
+      <h1><span class="split-line"><span>Vehicle finance broker</span></span><span class="split-line" style="--d:1"><span><em>in Centurion.</em></span></span></h1>
+      <p class="hero__sub">We connect South Africans with vehicle finance that works, and we give dealerships the tools to close more deals, faster. Plain talk, straight answers, and we get it done.</p>
+      <div class="actions">
+        <a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener" class="btn btn--primary">Apply Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="/services" class="btn btn--ghost">Our Services</a>
       </div>
     </div>
-  </section>
+    <div class="hero__visual"><div class="route" aria-hidden="true"><svg viewBox="0 0 560 420" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="fanGrad" x1="150" y1="0" x2="330" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4a9bec"/><stop offset="1" stop-color="rgba(163,175,191,0.35)"/></linearGradient></defs><path class="trunk" d="M84 210 L150 210"/><path class="fan" d="M150 210 C 232 210, 248 30.0, 330 30.0" style="animation-delay:0.90s"/><path class="fan" d="M150 210 C 232 210, 248 62.7, 330 62.7" style="animation-delay:0.95s"/><path class="fan" d="M150 210 C 232 210, 248 95.5, 330 95.5" style="animation-delay:1.00s"/><path class="fan" d="M150 210 C 232 210, 248 128.2, 330 128.2" style="animation-delay:1.05s"/><path class="fan" d="M150 210 C 232 210, 248 160.9, 330 160.9" style="animation-delay:1.10s"/><path class="fan" d="M150 210 C 232 210, 248 193.6, 330 193.6" style="animation-delay:1.15s"/><path class="fan" d="M150 210 C 232 210, 248 226.4, 330 226.4" style="animation-delay:1.20s"/><path class="fan" d="M150 210 C 232 210, 248 259.1, 330 259.1" style="animation-delay:1.25s"/><path class="fan" d="M150 210 C 232 210, 248 291.8, 330 291.8" style="animation-delay:1.30s"/><path class="fan" d="M150 210 C 232 210, 248 324.5, 330 324.5" style="animation-delay:1.35s"/><path class="fan" d="M150 210 C 232 210, 248 357.3, 330 357.3" style="animation-delay:1.40s"/><path class="fan" d="M150 210 C 232 210, 248 390.0, 330 390.0" style="animation-delay:1.45s"/><path class="join" d="M330 30.0 C 410 30.0, 424 210, 484 210" style="animation-delay:1.50s"/><path class="join" d="M330 62.7 C 410 62.7, 424 210, 484 210" style="animation-delay:1.53s"/><path class="join" d="M330 95.5 C 410 95.5, 424 210, 484 210" style="animation-delay:1.56s"/><path class="join" d="M330 128.2 C 410 128.2, 424 210, 484 210" style="animation-delay:1.59s"/><path class="join" d="M330 160.9 C 410 160.9, 424 210, 484 210" style="animation-delay:1.62s"/><path class="join" d="M330 193.6 C 410 193.6, 424 210, 484 210" style="animation-delay:1.65s"/><path class="join" d="M330 226.4 C 410 226.4, 424 210, 484 210" style="animation-delay:1.68s"/><path class="join join--best" d="M330 259.1 C 410 259.1, 424 210, 484 210" style="animation-delay:2.10s"/><path class="join" d="M330 291.8 C 410 291.8, 424 210, 484 210" style="animation-delay:1.74s"/><path class="join" d="M330 324.5 C 410 324.5, 424 210, 484 210" style="animation-delay:1.77s"/><path class="join" d="M330 357.3 C 410 357.3, 424 210, 484 210" style="animation-delay:1.80s"/><path class="join" d="M330 390.0 C 410 390.0, 424 210, 484 210" style="animation-delay:1.83s"/><circle class="lender" cx="330" cy="30.0" r="5.5" style="animation-delay:1.40s"/><circle class="lender" cx="330" cy="62.7" r="5.5" style="animation-delay:1.45s"/><circle class="lender" cx="330" cy="95.5" r="5.5" style="animation-delay:1.50s"/><circle class="lender" cx="330" cy="128.2" r="5.5" style="animation-delay:1.55s"/><circle class="lender" cx="330" cy="160.9" r="5.5" style="animation-delay:1.60s"/><circle class="lender" cx="330" cy="193.6" r="5.5" style="animation-delay:1.65s"/><circle class="lender" cx="330" cy="226.4" r="5.5" style="animation-delay:1.70s"/><circle class="lender lender--best" cx="330" cy="259.1" r="7" style="animation-delay:1.75s"/><circle class="lender" cx="330" cy="291.8" r="5.5" style="animation-delay:1.80s"/><circle class="lender" cx="330" cy="324.5" r="5.5" style="animation-delay:1.85s"/><circle class="lender" cx="330" cy="357.3" r="5.5" style="animation-delay:1.90s"/><circle class="lender" cx="330" cy="390.0" r="5.5" style="animation-delay:1.95s"/><circle class="pulse" r="2.4" opacity="0"><animateMotion dur="2.6s" begin="2.60s" repeatCount="indefinite" path="M150 210 C 232 210, 248 30.0, 330 30.0"/><set attributeName="opacity" to="1" begin="2.60s"/></circle><circle class="pulse" r="2.4" opacity="0"><animateMotion dur="2.6s" begin="2.82s" repeatCount="indefinite" path="M150 210 C 232 210, 248 62.7, 330 62.7"/><set attributeName="opacity" to="1" begin="2.82s"/></circle><circle class="pulse" r="2.4" opacity="0"><animateMotion dur="2.6s" begin="3.04s" repeatCount="indefinite" path="M150 210 C 232 210, 248 95.5, 330 95.5"/><set attributeName="opacity" to="1" begin="3.04s"/></circle><circle class="pulse" r="2.4" opacity="0"><animateMotion dur="2.6s" begin="3.26s" repeatCount="indefinite" path="M150 210 C 232 210, 248 128.2, 330 128.2"/><set attributeName="opacity" to="1" begin="3.26s"/></circle><circle class="pulse" r="2.4" opacity="0"><animateMotion dur="2.6s" begin="3.48s" repeatCount="indefinite" path="M150 210 C 232 210, 248 160.9, 330 160.9"/><set attributeName="opacity" to="1" begin="3.48s"/></circle><circle class="pulse" r="2.4" opacity="0"><animateMotion dur="2.6s" begin="3.70s" repeatCount="indefinite" path="M150 210 C 232 210, 248 193.6, 330 193.6"/><set attributeName="opacity" to="1" begin="3.70s"/></circle><circle class="pulse" r="2.4" opacity="0"><animateMotion dur="2.6s" begin="3.92s" repeatCount="indefinite" path="M150 210 C 232 210, 248 226.4, 330 226.4"/><set attributeName="opacity" to="1" begin="3.92s"/></circle><circle class="pulse" r="2.4" opacity="0"><animateMotion dur="2.6s" begin="4.14s" repeatCount="indefinite" path="M150 210 C 232 210, 248 259.1, 330 259.1"/><set attributeName="opacity" to="1" begin="4.14s"/></circle><circle class="pulse" r="2.4" opacity="0"><animateMotion dur="2.6s" begin="4.36s" repeatCount="indefinite" path="M150 210 C 232 210, 248 291.8, 330 291.8"/><set attributeName="opacity" to="1" begin="4.36s"/></circle><circle class="pulse" r="2.4" opacity="0"><animateMotion dur="2.6s" begin="4.58s" repeatCount="indefinite" path="M150 210 C 232 210, 248 324.5, 330 324.5"/><set attributeName="opacity" to="1" begin="4.58s"/></circle><circle class="pulse" r="2.4" opacity="0"><animateMotion dur="2.6s" begin="4.80s" repeatCount="indefinite" path="M150 210 C 232 210, 248 357.3, 330 357.3"/><set attributeName="opacity" to="1" begin="4.80s"/></circle><circle class="pulse" r="2.4" opacity="0"><animateMotion dur="2.6s" begin="5.02s" repeatCount="indefinite" path="M150 210 C 232 210, 248 390.0, 330 390.0"/><set attributeName="opacity" to="1" begin="5.02s"/></circle><circle class="pulse" r="3.4" opacity="0"><animateMotion dur="3.2s" begin="3.2s" repeatCount="indefinite" path="M84 210 L150 210 C 232 210, 248 259.1, 330 259.1 C 410 259.1, 424 210, 484 210"/><set attributeName="opacity" to="1" begin="3.2s"/></circle></svg><div class="route__node" style="left:10%;top:50%"><span class="route__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span></div><div class="route__node" style="left:90%;top:50%"><span class="route__dot route__dot--end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span></div></div><div class="route__caption" aria-hidden="true"><span>One application</span><span>Multiple banks and financiers</span><span>Best approval</span></div></div>
+  </div>
+</section>
 
-  <!-- ── TRUST BAR ── -->
-  <div class="trust-bar">
-    <div class="trust-bar__inner">
-      <div class="trust-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        FAIS Act Compliant
-      </div>
-      <div class="trust-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        Fast Turnaround Times
-      </div>
-      <div class="trust-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        Multiple Lender Network
-      </div>
-      <div class="trust-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        Dedicated Support Team
-      </div>
-      <div class="trust-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        POPIA Compliant
-      </div>
+<!-- TWO PATHS -->
+<div class="paths">
+  <div class="wrap grid grid--2">
+    <a href="/services" class="path-card spot" data-reveal>
+      <div class="path-card__label">For Individuals</div>
+      <h3>Your next vehicle, financed right</h3>
+      <p>Your first car or an upgrade: we handle the finance side so you get the best possible deal with minimum stress.</p>
+      <span class="link-arrow">Explore personal finance <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      <span class="path-card__num" aria-hidden="true">01</span>
+    </a>
+    <a href="/dealer-partners" class="path-card spot" data-reveal style="--d:1">
+      <div class="path-card__label">For Dealerships</div>
+      <h3>More Approvals. More Profit.<br>Less Hassle.</h3>
+      <p>Partner with us to maximise your floor approvals and grow your F&amp;I revenue, without the administrative burden.</p>
+      <span class="link-arrow">Become a dealer partner <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      <span class="path-card__num" aria-hidden="true">02</span>
+    </a>
+  </div>
+</div>
+
+<!-- TRUST + BRANDS -->
+<section class="section section--tight dark">
+  <div class="wrap">
+    <ul class="trust" data-reveal>
+      <li class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> FAIS Act Compliant</li>
+      <li class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Fast Turnaround Times</li>
+      <li class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Multiple Lender Network</li>
+      <li class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Dedicated Support Team</li>
+      <li class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> POPIA Compliant</li>
+    </ul>
+  </div>
+  <div class="brands" data-reveal>
+    <div class="brands__label">Vehicles &amp; Agriculture Equipment We Finance</div>
+    <div class="marquee" style="--dur:90s"><div class="marquee__track"><span class="marquee__name">Toyota</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Volkswagen</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Suzuki</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Nissan</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Mitsubishi</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Mercedes-Benz</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">BMW</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Hyundai</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Isuzu</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">John Deere</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Massey Ferguson</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Case IH</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Ford</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">GWM / Haval</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Land Rover</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">New Holland</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Kia</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Mazda</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Kubota</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Fendt</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Deutz-Fahr</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Renault</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Chery</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Peugeot</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">FAW</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">UD</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Eicher</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Scania</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Volvo</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Iveco</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">MAN</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Powerstar</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Hino</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Sany</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Komatsu</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Sandvik</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">CAT</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Shantui</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Bobcat</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">Liebherr</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name">JCB</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Toyota</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Volkswagen</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Suzuki</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Nissan</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Mitsubishi</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Mercedes-Benz</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">BMW</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Hyundai</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Isuzu</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">John Deere</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Massey Ferguson</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Case IH</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Ford</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">GWM / Haval</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Land Rover</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">New Holland</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Kia</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Mazda</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Kubota</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Fendt</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Deutz-Fahr</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Renault</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Chery</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Peugeot</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">FAW</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">UD</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Eicher</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Scania</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Volvo</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Iveco</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">MAN</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Powerstar</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Hino</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Sany</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Komatsu</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Sandvik</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">CAT</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Shantui</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Bobcat</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">Liebherr</span><span class="marquee__sep" aria-hidden="true">·</span><span class="marquee__name" aria-hidden="true">JCB</span><span class="marquee__sep" aria-hidden="true">·</span></div></div>
+<div class="marquee marquee--reverse" style="--dur:80s"><div class="marquee__track"><img src="js/images/brands/toyota.svg" alt="Toyota" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/volkswagen.svg" alt="Volkswagen" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/mercedes.svg" alt="Mercedes-Benz" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/bmw.svg" alt="BMW" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/hyundai.svg" alt="Hyundai" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/ford.svg" alt="Ford" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/nissan.svg" alt="Nissan" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/suzuki.svg" alt="Suzuki" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/kia.svg" alt="Kia" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/honda.svg" alt="Honda" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/mitsubishi.svg" alt="Mitsubishi" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/mazda.svg" alt="Mazda" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/isuzu.svg" alt="Isuzu" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/landrover.svg" alt="Land Rover" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/renault.svg" alt="Renault" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/peugeot.svg" alt="Peugeot" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/gwm.svg" alt="GWM" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/johndeere.svg" alt="John Deere" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/masseyferguson.svg" alt="Massey Ferguson" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/newholland.svg" alt="New Holland" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/caseih.svg" alt="Case IH" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/faw.svg" alt="FAW" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/ud.svg" alt="UD Trucks" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/eicher.svg" alt="Eicher" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/scania.svg" alt="Scania" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/volvo.svg" alt="Volvo" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/iveco.svg" alt="Iveco" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/man.svg" alt="MAN" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/powerstar.svg" alt="Powerstar" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/hino.svg" alt="Hino" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/sany.svg" alt="Sany" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/komatsu.svg" alt="Komatsu" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/sandvik.svg" alt="Sandvik" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/cat.svg" alt="CAT" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/shantui.svg" alt="Shantui" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/bobcat.svg" alt="Bobcat" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/liebherr.svg" alt="Liebherr" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/jcb.svg" alt="JCB" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/toyota.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/volkswagen.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/mercedes.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/bmw.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/hyundai.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/ford.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/nissan.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/suzuki.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/kia.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/honda.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/mitsubishi.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/mazda.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/isuzu.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/landrover.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/renault.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/peugeot.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/gwm.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/johndeere.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/masseyferguson.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/newholland.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/caseih.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/faw.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/ud.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/eicher.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/scania.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/volvo.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/iveco.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/man.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/powerstar.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/hino.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/sany.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/komatsu.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/sandvik.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/cat.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/shantui.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/bobcat.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/liebherr.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"><img src="js/images/brands/jcb.svg" alt="" class="marquee__logo" loading="lazy" decoding="async" width="120" height="34"></div></div>
+
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section light">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Our Track Record</div>
+      <h2 class="h-section">Numbers that <em>speak</em></h2>
+    </div>
+    <div class="stats">
+      <div class="stat" data-reveal><span class="stat__num"><span data-count="94">94</span><span class="suf">%</span></span><span class="stat__label">Approval Rate</span><span class="stat__bar"></span></div>
+      <div class="stat" data-reveal style="--d:1"><span class="stat__num"><span data-count="48">48</span><span class="suf">h</span></span><span class="stat__label">Average Turnaround</span><span class="stat__bar"></span></div>
+      <div class="stat" data-reveal style="--d:2"><span class="stat__num"><span data-count="12">12</span><span class="suf">+</span></span><span class="stat__label">Lending Partners</span><span class="stat__bar"></span></div>
+      <div class="stat" data-reveal style="--d:3"><span class="stat__num"><span data-count="500">500</span><span class="suf">+</span></span><span class="stat__label">Deals Closed</span><span class="stat__bar"></span></div>
     </div>
   </div>
+</section>
 
-  <!-- ── BRAND SCROLLER ── -->
-  <div class="brand-scroller-wrap">
-    <div class="brand-scroller-label">Vehicles &amp; Agriculture Equipment We Finance</div>
-    <div class="brand-scroller" aria-hidden="true">
-      <div class="brand-track">
-        <span class="brand-item">Toyota</span><span class="brand-sep">·</span>
-        <span class="brand-item">Volkswagen</span><span class="brand-sep">·</span>
-        <span class="brand-item">Suzuki</span><span class="brand-sep">·</span>
-        <span class="brand-item">Nissan</span><span class="brand-sep">·</span>
-        <span class="brand-item">Mitsubishi</span><span class="brand-sep">·</span>
-        <span class="brand-item">Mercedes-Benz</span><span class="brand-sep">·</span>
-        <span class="brand-item">BMW</span><span class="brand-sep">·</span>
-        <span class="brand-item">Hyundai</span><span class="brand-sep">·</span>
-        <span class="brand-item">Isuzu</span><span class="brand-sep">·</span>
-        <span class="brand-item">John Deere</span><span class="brand-sep">·</span>
-        <span class="brand-item">Massey Ferguson</span><span class="brand-sep">·</span>
-        <span class="brand-item">Case IH</span><span class="brand-sep">·</span>
-        <span class="brand-item">Ford</span><span class="brand-sep">·</span>
-        <span class="brand-item">GWM / Haval</span><span class="brand-sep">·</span>
-        <span class="brand-item">Land Rover</span><span class="brand-sep">·</span>
-        <span class="brand-item">New Holland</span><span class="brand-sep">·</span>
-        <span class="brand-item">Kia</span><span class="brand-sep">·</span>
-        <span class="brand-item">Mazda</span><span class="brand-sep">·</span>
-        <span class="brand-item">Kubota</span><span class="brand-sep">·</span>
-        <span class="brand-item">Fendt</span><span class="brand-sep">·</span>
-        <span class="brand-item">Deutz-Fahr</span><span class="brand-sep">·</span>
-        <span class="brand-item">Renault</span><span class="brand-sep">·</span>
-        <span class="brand-item">Chery</span><span class="brand-sep">·</span>
-        <span class="brand-item">Peugeot</span><span class="brand-sep">·</span>
-        <span class="brand-item">FAW</span><span class="brand-sep">·</span>
-        <span class="brand-item">UD</span><span class="brand-sep">·</span>
-        <span class="brand-item">Eicher</span><span class="brand-sep">·</span>
-        <span class="brand-item">Scania</span><span class="brand-sep">·</span>
-        <span class="brand-item">Volvo</span><span class="brand-sep">·</span>
-        <span class="brand-item">Iveco</span><span class="brand-sep">·</span>
-        <span class="brand-item">MAN</span><span class="brand-sep">·</span>
-        <span class="brand-item">Powerstar</span><span class="brand-sep">·</span>
-        <span class="brand-item">Hino</span><span class="brand-sep">·</span>
-        <span class="brand-item">Sany</span><span class="brand-sep">·</span>
-        <span class="brand-item">Komatsu</span><span class="brand-sep">·</span>
-        <span class="brand-item">Sandvik</span><span class="brand-sep">·</span>
-        <span class="brand-item">CAT</span><span class="brand-sep">·</span>
-        <span class="brand-item">Shantui</span><span class="brand-sep">·</span>
-        <span class="brand-item">Bobcat</span><span class="brand-sep">·</span>
-        <span class="brand-item">Liebherr</span><span class="brand-sep">·</span>
-        <span class="brand-item">JCB</span><span class="brand-sep">·</span>
-        <!-- Duplicate set for seamless loop -->
-        <span class="brand-item">Toyota</span><span class="brand-sep">·</span>
-        <span class="brand-item">Volkswagen</span><span class="brand-sep">·</span>
-        <span class="brand-item">Suzuki</span><span class="brand-sep">·</span>
-        <span class="brand-item">Nissan</span><span class="brand-sep">·</span>
-        <span class="brand-item">Mitsubishi</span><span class="brand-sep">·</span>
-        <span class="brand-item">Mercedes-Benz</span><span class="brand-sep">·</span>
-        <span class="brand-item">BMW</span><span class="brand-sep">·</span>
-        <span class="brand-item">Hyundai</span><span class="brand-sep">·</span>
-        <span class="brand-item">Isuzu</span><span class="brand-sep">·</span>
-        <span class="brand-item">John Deere</span><span class="brand-sep">·</span>
-        <span class="brand-item">Massey Ferguson</span><span class="brand-sep">·</span>
-        <span class="brand-item">Case IH</span><span class="brand-sep">·</span>
-        <span class="brand-item">Ford</span><span class="brand-sep">·</span>
-        <span class="brand-item">GWM / Haval</span><span class="brand-sep">·</span>
-        <span class="brand-item">Land Rover</span><span class="brand-sep">·</span>
-        <span class="brand-item">New Holland</span><span class="brand-sep">·</span>
-        <span class="brand-item">Kia</span><span class="brand-sep">·</span>
-        <span class="brand-item">Mazda</span><span class="brand-sep">·</span>
-        <span class="brand-item">Kubota</span><span class="brand-sep">·</span>
-        <span class="brand-item">Fendt</span><span class="brand-sep">·</span>
-        <span class="brand-item">Deutz-Fahr</span><span class="brand-sep">·</span>
-        <span class="brand-item">Renault</span><span class="brand-sep">·</span>
-        <span class="brand-item">Chery</span><span class="brand-sep">·</span>
-        <span class="brand-item">Peugeot</span><span class="brand-sep">·</span>
-        <span class="brand-item">FAW</span><span class="brand-sep">·</span>
-        <span class="brand-item">UD</span><span class="brand-sep">·</span>
-        <span class="brand-item">Eicher</span><span class="brand-sep">·</span>
-        <span class="brand-item">Scania</span><span class="brand-sep">·</span>
-        <span class="brand-item">Volvo</span><span class="brand-sep">·</span>
-        <span class="brand-item">Iveco</span><span class="brand-sep">·</span>
-        <span class="brand-item">MAN</span><span class="brand-sep">·</span>
-        <span class="brand-item">Powerstar</span><span class="brand-sep">·</span>
-        <span class="brand-item">Hino</span><span class="brand-sep">·</span>
-        <span class="brand-item">Sany</span><span class="brand-sep">·</span>
-        <span class="brand-item">Komatsu</span><span class="brand-sep">·</span>
-        <span class="brand-item">Sandvik</span><span class="brand-sep">·</span>
-        <span class="brand-item">CAT</span><span class="brand-sep">·</span>
-        <span class="brand-item">Shantui</span><span class="brand-sep">·</span>
-        <span class="brand-item">Bobcat</span><span class="brand-sep">·</span>
-        <span class="brand-item">Liebherr</span><span class="brand-sep">·</span>
-        <span class="brand-item">JCB</span><span class="brand-sep">·</span>
+<!-- TESTIMONIALS -->
+<section class="section dark quotes" data-quotes>
+  <div class="quotes__sticky">
+    <div class="wrap">
+      <div class="quotes__head" data-reveal>
+        <div>
+          <div class="eyebrow">Client Testimonials</div>
+          <h2 class="h-section">Results that <em>speak for themselves</em></h2>
+        </div>
+        <div class="quotes__hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Scroll to explore</div>
+      </div>
+      <div class="quotes__viewport">
+        <div class="quotes__track">
+          <figure class="quote spot">
+            <div class="quote__mark" aria-hidden="true">"</div>
+            <blockquote class="quote__text">I had already been turned down by two banks before a friend referred me to Eazy F&amp;I. They got my application approved within 24 hours. Best service I've experienced in years.</blockquote>
+            <figcaption class="quote__by"><span class="quote__avatar" aria-hidden="true">TM</span><span><span class="quote__name">Thabo M.</span><br><span class="quote__detail">Pretoria · Private Buyer</span></span><span class="quote__stars" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
+          </figure>
+          <figure class="quote spot">
+            <div class="quote__mark" aria-hidden="true">"</div>
+            <blockquote class="quote__text">Our dealership's approval rate improved by over 20% in the first month of partnering with Eazy F&amp;I. They're responsive, professional, and genuinely understand the floor.</blockquote>
+            <figcaption class="quote__by"><span class="quote__avatar" aria-hidden="true">WV</span><span><span class="quote__name">Werner van Wyk</span><br><span class="quote__detail">F&amp;I Manager · AutoPremier Midrand</span></span><span class="quote__stars" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
+          </figure>
+          <figure class="quote spot">
+            <div class="quote__mark" aria-hidden="true">"</div>
+            <blockquote class="quote__text">Being self-employed has always made vehicle finance difficult. Eazy F&amp;I knew exactly which lenders to approach and structured the deal in a way that actually worked. Now driving my new bakkie.</blockquote>
+            <figcaption class="quote__by"><span class="quote__avatar" aria-hidden="true">PN</span><span><span class="quote__name">Priya Naidoo</span><br><span class="quote__detail">Business Owner · Johannesburg</span></span><span class="quote__stars" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
+          </figure>
+          <figure class="quote spot">
+            <div class="quote__mark" aria-hidden="true">"</div>
+            <blockquote class="quote__text">No hidden fees, no jargon, no runaround. Just honest advice and a fast approval. I'd recommend Eazy F&amp;I to anyone looking for vehicle finance in South Africa.</blockquote>
+            <figcaption class="quote__by"><span class="quote__avatar" aria-hidden="true">SO</span><span><span class="quote__name">Samantha Olivier</span><br><span class="quote__detail">Centurion · Private Buyer</span></span><span class="quote__stars" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
+          </figure>
+          <figure class="quote spot">
+            <div class="quote__mark" aria-hidden="true">"</div>
+            <blockquote class="quote__text">We spent years relying on a single bank. Since partnering with Eazy F&amp;I we're converting deals we used to lose every month. The multi-lender approach makes a measurable difference.</blockquote>
+            <figcaption class="quote__by"><span class="quote__avatar" aria-hidden="true">JS</span><span><span class="quote__name">Johan Swanepoel</span><br><span class="quote__detail">Dealer Principal · Capital Cars</span></span><span class="quote__stars" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
+          </figure>
+          <figure class="quote spot">
+            <div class="quote__mark" aria-hidden="true">"</div>
+            <blockquote class="quote__text">The refinancing restructure saved me R1,800 a month on my existing vehicle. The process was straightforward and the team explained everything clearly. Should have done it sooner.</blockquote>
+            <figcaption class="quote__by"><span class="quote__avatar" aria-hidden="true">MR</span><span><span class="quote__name">Michael Roux</span><br><span class="quote__detail">Sandton · Refinancing Client</span></span><span class="quote__stars" aria-label="5 out of 5 stars">★★★★★</span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="quotes__bar" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section light">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Why Eazy F&amp;I Solutions</div>
+      <h2 class="h-section">We make finance <em>work for you</em></h2>
+      <p class="lead">We're not a bank. We're your finance strategist, sitting on your side of the table, navigating the system so you get approved.</p>
+    </div>
+    <div class="grid grid--3">
+      <div class="card spot" data-reveal><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h3>Fast, and Done Right</h3><p>Our streamlined process gets applications in front of the right lenders immediately. We don't let your deal go cold.</p></div>
+      <div class="card spot" data-reveal style="--d:1"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div><h3>Access to Multiple Lenders</h3><p>One application. Multiple banks and financiers. We shop the market so you get competitive rates and real options.</p></div>
+      <div class="card spot" data-reveal style="--d:2"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div><h3>Transparent &amp; Regulated</h3><p>We operate under the Financial Advisory and Intermediary Services Act. You can trust that every recommendation is in your interest.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS: the road -->
+<section class="section dark">
+  <div class="wrap">
+    <div class="section-head center" data-reveal>
+      <div class="eyebrow">How It Works</div>
+      <h2 class="h-section">From application to <em>keys in hand</em></h2>
+    </div>
+    <ol class="road road--h" data-road style="--n:4">
+      <li class="road__step"><span class="road__num">1</span><h3>Submit Your Details</h3><p>Fill in our quick application form: it takes under 5 minutes and we keep your data secure.</p></li>
+      <li class="road__step"><span class="road__num">2</span><h3>We Shop the Market</h3><p>Your profile goes to our full panel of lenders simultaneously. No single-bank gamble.</p></li>
+      <li class="road__step"><span class="road__num">3</span><h3>Receive Your Offer</h3><p>We present the best approval with clear, honest terms. No hidden fees, no surprises.</p></li>
+      <li class="road__step"><span class="road__num">4</span><h3>Drive Away</h3><p>Once you accept, we handle the paperwork. You focus on picking your vehicle.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section dark" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta" data-reveal="scale">
+      <div class="streaks" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="eyebrow">Ready to start?</div>
+      <h2>Get your finance sorted <em>today</em></h2>
+      <p>Whether you're buying your first vehicle or scaling your dealership's F&amp;I operation, we're ready to help.</p>
+      <div class="actions">
+        <a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener" class="btn btn--primary">Start Your Application <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="/dealer-partners" class="btn btn--ghost">Dealer Partnership Enquiry</a>
       </div>
     </div>
   </div>
-
-  <!-- ── LOGO SCROLLER ── -->
-  <div class="brand-scroller-wrap" style="border-top:none; padding-top:1.5rem; padding-bottom:1.5rem;">
-    <div class="brand-scroller" aria-hidden="true">
-      <div class="brand-track brand-track--reverse">
-        <img src="js/images/brands/toyota.svg" alt="Toyota" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/volkswagen.svg" alt="Volkswagen" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/mercedes.svg" alt="Mercedes-Benz" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/bmw.svg" alt="BMW" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/hyundai.svg" alt="Hyundai" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/ford.svg" alt="Ford" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/nissan.svg" alt="Nissan" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/suzuki.svg" alt="Suzuki" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/kia.svg" alt="Kia" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/honda.svg" alt="Honda" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/mitsubishi.svg" alt="Mitsubishi" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/mazda.svg" alt="Mazda" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/isuzu.svg" alt="Isuzu" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/landrover.svg" alt="Land Rover" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/renault.svg" alt="Renault" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/peugeot.svg" alt="Peugeot" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/gwm.svg" alt="GWM" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/johndeere.svg" alt="John Deere" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/masseyferguson.svg" alt="Massey Ferguson" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/newholland.svg" alt="New Holland" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/caseih.svg" alt="Case IH" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/faw.svg" alt="FAW" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/ud.svg" alt="UD Trucks" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/eicher.svg" alt="Eicher" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/scania.svg" alt="Scania" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/volvo.svg" alt="Volvo" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/iveco.svg" alt="Iveco" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/man.svg" alt="MAN" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/powerstar.svg" alt="Powerstar" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/hino.svg" alt="Hino" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/sany.svg" alt="Sany" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/komatsu.svg" alt="Komatsu" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/sandvik.svg" alt="Sandvik" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/cat.svg" alt="CAT" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/shantui.svg" alt="Shantui" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/bobcat.svg" alt="Bobcat" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/liebherr.svg" alt="Liebherr" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/jcb.svg" alt="JCB" class="brand-logo" loading="lazy" decoding="async">
-        <!-- Duplicate for seamless loop -->
-        <img src="js/images/brands/toyota.svg" alt="Toyota" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/volkswagen.svg" alt="Volkswagen" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/mercedes.svg" alt="Mercedes-Benz" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/bmw.svg" alt="BMW" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/hyundai.svg" alt="Hyundai" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/ford.svg" alt="Ford" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/nissan.svg" alt="Nissan" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/suzuki.svg" alt="Suzuki" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/kia.svg" alt="Kia" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/honda.svg" alt="Honda" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/mitsubishi.svg" alt="Mitsubishi" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/mazda.svg" alt="Mazda" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/isuzu.svg" alt="Isuzu" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/landrover.svg" alt="Land Rover" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/renault.svg" alt="Renault" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/peugeot.svg" alt="Peugeot" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/gwm.svg" alt="GWM" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/johndeere.svg" alt="John Deere" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/masseyferguson.svg" alt="Massey Ferguson" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/newholland.svg" alt="New Holland" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/caseih.svg" alt="Case IH" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/faw.svg" alt="FAW" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/ud.svg" alt="UD Trucks" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/eicher.svg" alt="Eicher" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/scania.svg" alt="Scania" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/volvo.svg" alt="Volvo" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/iveco.svg" alt="Iveco" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/man.svg" alt="MAN" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/powerstar.svg" alt="Powerstar" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/hino.svg" alt="Hino" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/sany.svg" alt="Sany" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/komatsu.svg" alt="Komatsu" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/sandvik.svg" alt="Sandvik" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/cat.svg" alt="CAT" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/shantui.svg" alt="Shantui" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/bobcat.svg" alt="Bobcat" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/liebherr.svg" alt="Liebherr" class="brand-logo" loading="lazy" decoding="async">
-        <img src="js/images/brands/jcb.svg" alt="JCB" class="brand-logo" loading="lazy" decoding="async">
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <img src="js/images/logo/eazy-logo-white-540.webp" alt="Eazy F&amp;I Solutions" class="footer__logo" width="180" height="180" loading="lazy" decoding="async" />
+        <p class="footer__desc">Vehicle finance specialists serving South Africa with integrity and expertise.</p>
       </div>
-    </div>
-  </div>
-
-  <!-- ── STATS ── -->
-  <section class="section">
-    <div class="section__inner">
-      <div class="reveal">
-        <div class="eyebrow">Our Track Record</div>
-        <h2 class="section-heading">Numbers that <em>speak</em></h2>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/services">Services</a></li>
+          <li><a href="/dealer-partners">Dealer Partners</a></li>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
       </div>
-      <div class="stats-grid reveal reveal--delay-2">
-        <div class="stat-block">
-          <div class="stat-block__num stat-counter" data-target="94" data-suffix="%">94%</div>
-          <div class="stat-block__label">Approval Rate</div>
-        </div>
-        <div class="stat-block">
-          <div class="stat-block__num stat-counter" data-target="48" data-suffix="h">48h</div>
-          <div class="stat-block__label">Average Turnaround</div>
-        </div>
-        <div class="stat-block">
-          <div class="stat-block__num stat-counter" data-target="12" data-suffix="+">12+</div>
-          <div class="stat-block__label">Lending Partners</div>
-        </div>
-        <div class="stat-block">
-          <div class="stat-block__num stat-counter" data-target="500" data-suffix="+">500+</div>
-          <div class="stat-block__label">Deals Closed</div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="/services">Personal Vehicle Finance</a></li>
+          <li><a href="/services">Refinancing</a></li>
+          <li><a href="/dealer-partners">Dealer F&amp;I Solutions</a></li>
+          <li><a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener">Commercial Finance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <div class="footer__contact">
+          <a href="tel:+27605267407">+27 60 526 7407</a>
+          <a href="mailto:admin@eazyfi.co.za">admin@eazyfi.co.za</a>
+          <span>191 Gouws Avenue, Raslouw AH, Centurion</span>
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- ── TESTIMONIALS ── -->
-  <section class="testimonials-section" id="testimonials-section">
-    <div class="testimonials-sticky" id="testimonials-sticky">
-      <div class="testimonials-header reveal">
-        <div class="eyebrow">Client Testimonials</div>
-        <h2 class="section-heading">Results that <em>speak for themselves</em></h2>
-        <div class="testimonials-scroll-hint">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          Scroll to explore
-        </div>
-      </div>
-      <div class="testimonials-overflow">
-        <div class="testimonials-track" id="testimonials-track">
-
-          <div class="testimonial-card">
-            <div class="testimonial-card__quote">"</div>
-            <p class="testimonial-card__text">I had already been turned down by two banks before a friend referred me to Eazy F&amp;I. They got my application approved within 24 hours. Best service I've experienced in years.</p>
-            <div class="testimonial-card__author">
-              <div class="testimonial-card__avatar">TM</div>
-              <div>
-                <div class="testimonial-card__name">Thabo M.</div>
-                <div class="testimonial-card__detail">Pretoria · Private Buyer</div>
-              </div>
-              <div class="testimonial-card__stars">★★★★★</div>
-            </div>
-          </div>
-
-          <div class="testimonial-card">
-            <div class="testimonial-card__quote">"</div>
-            <p class="testimonial-card__text">Our dealership's approval rate improved by over 20% in the first month of partnering with Eazy F&amp;I. They're responsive, professional, and genuinely understand the floor.</p>
-            <div class="testimonial-card__author">
-              <div class="testimonial-card__avatar">WV</div>
-              <div>
-                <div class="testimonial-card__name">Werner van Wyk</div>
-                <div class="testimonial-card__detail">F&amp;I Manager · AutoPremier Midrand</div>
-              </div>
-              <div class="testimonial-card__stars">★★★★★</div>
-            </div>
-          </div>
-
-          <div class="testimonial-card">
-            <div class="testimonial-card__quote">"</div>
-            <p class="testimonial-card__text">Being self-employed has always made vehicle finance difficult. Eazy F&amp;I knew exactly which lenders to approach and structured the deal in a way that actually worked. Now driving my new bakkie.</p>
-            <div class="testimonial-card__author">
-              <div class="testimonial-card__avatar">PN</div>
-              <div>
-                <div class="testimonial-card__name">Priya Naidoo</div>
-                <div class="testimonial-card__detail">Business Owner · Johannesburg</div>
-              </div>
-              <div class="testimonial-card__stars">★★★★★</div>
-            </div>
-          </div>
-
-          <div class="testimonial-card">
-            <div class="testimonial-card__quote">"</div>
-            <p class="testimonial-card__text">No hidden fees, no jargon, no runaround. Just honest advice and a fast approval. I'd recommend Eazy F&amp;I to anyone looking for vehicle finance in South Africa.</p>
-            <div class="testimonial-card__author">
-              <div class="testimonial-card__avatar">SO</div>
-              <div>
-                <div class="testimonial-card__name">Samantha Olivier</div>
-                <div class="testimonial-card__detail">Centurion · Private Buyer</div>
-              </div>
-              <div class="testimonial-card__stars">★★★★★</div>
-            </div>
-          </div>
-
-          <div class="testimonial-card">
-            <div class="testimonial-card__quote">"</div>
-            <p class="testimonial-card__text">We spent years relying on a single bank. Since partnering with Eazy F&amp;I we're converting deals we used to lose every month. The multi-lender approach makes a measurable difference.</p>
-            <div class="testimonial-card__author">
-              <div class="testimonial-card__avatar">JS</div>
-              <div>
-                <div class="testimonial-card__name">Johan Swanepoel</div>
-                <div class="testimonial-card__detail">Dealer Principal · Capital Cars</div>
-              </div>
-              <div class="testimonial-card__stars">★★★★★</div>
-            </div>
-          </div>
-
-          <div class="testimonial-card">
-            <div class="testimonial-card__quote">"</div>
-            <p class="testimonial-card__text">The refinancing restructure saved me R1,800 a month on my existing vehicle. The process was straightforward and the team explained everything clearly. Should have done it sooner.</p>
-            <div class="testimonial-card__author">
-              <div class="testimonial-card__avatar">MR</div>
-              <div>
-                <div class="testimonial-card__name">Michael Roux</div>
-                <div class="testimonial-card__detail">Sandton · Refinancing Client</div>
-              </div>
-              <div class="testimonial-card__stars">★★★★★</div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-      <div class="testimonials-progress-wrap">
-        <div class="testimonials-progress-bar" id="testimonials-progress"></div>
-      </div>
-    </div>
-  </section>
-  <script>
-    (function () {
-      var section = document.getElementById('testimonials-section');
-      var track   = document.getElementById('testimonials-track');
-      var bar     = document.getElementById('testimonials-progress');
-      if (!section || !track) return;
-      // Below 900px the cards are a swipeable row (css/styles.css, 28
-      // October 2026): no scroll-driven shift, and the bar shows how far
-      // along the row the visitor has swiped.
-      var phone = window.matchMedia('(max-width: 900px)');
-      function update() {
-        if (phone.matches) {
-          track.style.transform = '';
-          if (bar) bar.style.width = Math.min(100, (track.scrollLeft + track.clientWidth) / track.scrollWidth * 100) + '%';
-          return;
-        }
-        var sectionTop = section.getBoundingClientRect().top;
-        var sectionH   = section.offsetHeight;
-        var viewH      = window.innerHeight;
-        var progress   = Math.max(0, Math.min(1, -sectionTop / (sectionH - viewH)));
-        var maxShift   = track.scrollWidth - track.parentElement.offsetWidth;
-        track.style.transform = 'translateX(' + (-progress * maxShift) + 'px)';
-        if (bar) bar.style.width = (progress * 100) + '%';
-      }
-      window.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update);
-      track.addEventListener('scroll', update, { passive: true });
-      update();
-    })();
-  </script>
-
-  <!-- ── WHY US ── -->
-  <section class="section" style="background: var(--deep); padding-top: 0;">
-    <div class="section__inner">
-      <div class="reveal">
-        <div class="eyebrow">Why Eazy F&I Solutions</div>
-        <h2 class="section-heading">We make finance <em>work for you</em></h2>
-        <p class="lead" style="margin-top:1rem;">We're not a bank. We're your finance strategist, sitting on your side of the table, navigating the system so you get approved.</p>
-      </div>
-      <div class="why-grid">
-        <div class="card reveal reveal--delay-1">
-          <div class="card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          </div>
-          <h3>Fast, and Done Right</h3>
-          <p>Our streamlined process gets applications in front of the right lenders immediately. We don't let your deal go cold.</p>
-        </div>
-        <div class="card reveal reveal--delay-2">
-          <div class="card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          </div>
-          <h3>Access to Multiple Lenders</h3>
-          <p>One application. Multiple banks and financiers. We shop the market so you get competitive rates and real options.</p>
-        </div>
-        <div class="card reveal reveal--delay-3">
-          <div class="card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3>Transparent & Regulated</h3>
-          <p>We operate under the Financial Advisory and Intermediary Services Act. You can trust that every recommendation is in your interest.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── HOW IT WORKS ── -->
-  <section class="section process">
-    <div class="section__inner">
-      <div class="reveal" style="text-align:center; margin-bottom: 0;">
-        <div class="eyebrow" style="justify-content:center;">How It Works</div>
-        <h2 class="section-heading">From application to <em>keys in hand</em></h2>
-      </div>
-      <div class="process__steps">
-        <div class="process__step reveal reveal--delay-1">
-          <div class="process__num">1</div>
-          <h3>Submit Your Details</h3>
-          <p>Fill in our quick application form: it takes under 5 minutes and we keep your data secure.</p>
-        </div>
-        <div class="process__step reveal reveal--delay-2">
-          <div class="process__num">2</div>
-          <h3>We Shop the Market</h3>
-          <p>Your profile goes to our full panel of lenders simultaneously. No single-bank gamble.</p>
-        </div>
-        <div class="process__step reveal reveal--delay-3">
-          <div class="process__num">3</div>
-          <h3>Receive Your Offer</h3>
-          <p>We present the best approval with clear, honest terms. No hidden fees, no surprises.</p>
-        </div>
-        <div class="process__step reveal reveal--delay-4">
-          <div class="process__num">4</div>
-          <h3>Drive Away</h3>
-          <p>Once you accept, we handle the paperwork. You focus on picking your vehicle.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── CTA ── -->
-  <section class="section">
-    <div class="section__inner">
-      <div class="cta-banner reveal">
-        <div class="eyebrow" style="justify-content:center;">Ready to start?</div>
-        <h2 class="display-heading" style="margin:0.8rem 0 1.2rem;">Get your finance sorted <em>today</em></h2>
-        <p style="color:var(--white-dim); max-width:480px; margin:0 auto 2.5rem; font-size:1rem;">Whether you're buying your first vehicle or scaling your dealership's F&I operation, we're ready to help.</p>
-        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
-          <a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener" class="btn btn--gold">
-            Start Your Application
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-          <a href="/dealer-partners" class="btn btn--outline">Dealer Partnership Enquiry</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── FOOTER ── -->
-  <footer>
-    <div class="footer__inner">
-      <div class="footer__grid footer__grid--4">
-        <div class="footer__col footer__col--brand">
-          <img src="js/images/logo/eazy-logo-white-540.webp" alt="Eazy F&I Solutions" class="footer__logo-img" width="180" height="180" loading="lazy" decoding="async" />
-          <p class="footer__brand-desc">Vehicle finance specialists serving South Africa with integrity and expertise.</p>
-        </div>
-        <div class="footer__col">
-          <h4>Navigation</h4>
-          <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/services">Services</a></li>
-            <li><a href="/dealer-partners">Dealer Partners</a></li>
-            <li><a href="/about">About Us</a></li>
-            <li><a href="/contact">Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer__col">
-          <h4>Services</h4>
-          <ul>
-            <li><a href="/services">Personal Vehicle Finance</a></li>
-            <li><a href="/services">Refinancing</a></li>
-            <li><a href="/dealer-partners">Dealer F&amp;I Solutions</a></li>
-            <li><a href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener">Commercial Finance</a></li>
-          </ul>
-        </div>
-        <div class="footer__col">
-          <h4>Contact</h4>
-          <div class="contact-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.56 3.37 2 2 0 0 1 3.54 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.52A16 16 0 0 0 15.48 16l.88-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23 17.29z"/></svg>
-            <a href="tel:+27605267407">+27 60 526 7407</a>
-          </div>
-          <div class="contact-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <a href="mailto:admin@eazyfi.co.za">admin@eazyfi.co.za</a>
-          </div>
-          <div class="contact-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>191 Gouws Avenue, Raslouw AH, Centurion</span>
-          </div>
-        </div>
-      </div>
-      <div class="footer__bottom">
-        <p class="footer__compliance">
-          <strong style="color:rgba(248,245,239,0.5);">Regulatory Notice:</strong> Eazy F&amp;I Solutions is an authorised Financial Services Provider (FSP) in terms of the Financial Advisory and Intermediary Services Act, 37 of 2002 (FAIS Act). FSP Licence No. 28260, mandated under IDA Risk Management (Pty) Ltd. We are committed to treating customers fairly and operating in full compliance with the National Credit Act (NCA) and the Protection of Personal Information Act (POPIA), Act 4 of 2013. Your personal information is processed securely and will not be shared without your consent.
-        </p>
-        <div class="footer__copy">
-          <span>&copy; <span data-year>2026</span> Eazy F&amp;I Solutions (Pty) Ltd. All rights reserved.<span class="footer__sep" aria-hidden="true"> &middot; </span><span class="footer__credit">Website by <a href="https://www.positionxero.com/">Position Xero</a></span></span>
-          <div class="footer__legal-links">
-            <a href="/privacy-policy">Privacy Policy</a>
-            <a href="/terms">Terms of Service</a>
-            <a href="documents/fsca-fsp-licence-28260.pdf" target="_blank" rel="noopener">FSP Licence</a>
-            <a href="documents/ida-representative-certificate.pdf" target="_blank" rel="noopener">Representative Certificate</a>
-          </div>
+    <div class="footer__wordmark" aria-hidden="true">Eazy</div>
+    <div class="footer__bottom">
+      <p class="footer__compliance"><strong>Regulatory Notice:</strong> Eazy F&amp;I Solutions is an authorised Financial Services Provider (FSP) in terms of the Financial Advisory and Intermediary Services Act, 37 of 2002 (FAIS Act). FSP Licence No. 28260, mandated under IDA Risk Management (Pty) Ltd. We are committed to treating customers fairly and operating in full compliance with the National Credit Act (NCA) and the Protection of Personal Information Act (POPIA), Act 4 of 2013. Your personal information is processed securely and will not be shared without your consent.</p>
+      <div class="footer__row">
+        <span>&copy; <span data-year>2026</span> Eazy F&amp;I Solutions (Pty) Ltd. All rights reserved. <span class="footer__credit">Website by <a href="https://www.positionxero.com/">Position Xero</a></span></span>
+        <div class="footer__legal">
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="documents/fsca-fsp-licence-28260.pdf" target="_blank" rel="noopener">FSP Licence</a>
+          <a href="documents/ida-representative-certificate.pdf" target="_blank" rel="noopener">Representative Certificate</a>
         </div>
         <a class="pref-source" href="https://www.google.com/preferences/source?q=eazyfi.co.za" target="_blank" rel="noopener" aria-label="Add Eazy F&amp;I as a preferred source on Google">
           <img src="/js/images/google-preferred-source-light.png" width="190" height="60" alt="Add as a preferred source on Google" loading="lazy" decoding="async">
         </a>
       </div>
     </div>
-  </footer>
-
-  <script src="js/main.js"></script>
+  </div>
+</footer>
+<div class="dock" aria-label="Quick actions">
+  <a class="dock__call" href="https://wa.me/27605267407"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
+  <a class="dock__apply" href="https://thirdparty.signio.co.za/ThirdPartyIntegration/application?skin=LIGHTSTONE&amp;uuid=00000197-f510-d0f1-971a-4bd93b7825ff" target="_blank" rel="noopener">Apply Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+</div>
+<script src="js/lenis.min.js?v=20261129a" defer></script>
+<script src="js/site.js?v=20261129a" defer></script>
 </body>
 </html>

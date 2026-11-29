@@ -61,6 +61,8 @@ RedirectMatch 404 /\.(?!well-known(/|$))
 RedirectMatch 404 \.(md|markdown|log|bak|sql|sh|ya?ml|lock)$
 RedirectMatch 404 ^/package(-lock)?\.json$
 RedirectMatch 404 /(README|LICENSE|CHANGELOG)[^/]*$
+# The redesign's build sources (29 Nov 2026) are not part of the site
+RedirectMatch 404 ^/_build(/|$)
 
 # ============================================================
 #  PERFORMANCE — gzip compression + browser caching
