@@ -7,6 +7,10 @@
 #  Rewrite blocks below into it (just after "RewriteEngine On").
 # ============================================================
 
+# Our own "page not found" page, with the menu, the phone number and Apply Now,
+# instead of the host's grey page. The 404 status code is kept.
+ErrorDocument 404 /404.html
+
 RewriteEngine On
 RewriteBase /
 
